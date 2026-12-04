@@ -330,6 +330,24 @@
     }
     #panel-kf-theory, #panel-kw-theory, #panel-ki-theory { content-visibility: auto; contain-intrinsic-size: auto 30rem; }
 
+    /* CH06: the first result card is a common analysis switcher. */
+    .kn-case-select { max-width:320px; }
+    .energy-hero { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0 0 12px; }
+    .energy-part { border:1px solid #bae6fd; border-radius:10px; padding:10px 12px; background:#f0f9ff; }
+    .energy-part.potential { border-color:#fde68a; background:#fffbeb; }
+    .energy-part .symbol { font-weight:800; font-size:17px; color:#0c4a6e; }
+    .energy-part.potential .symbol { color:#92400e; }
+    .energy-part .formula { display:block; font-size:12px; font-weight:700; color:#334155; margin-top:3px; }
+    .energy-part .value { display:block; font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:5px; color:#0f172a; }
+    .energy-part .explain { display:block; color:#64748b; font-size:10px; line-height:1.4; margin-top:4px; }
+    @media(max-width:600px) { .energy-hero { grid-template-columns:1fr; } }
+    .kn-analysis-nav { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px; margin-bottom:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; }
+    .kn-analysis-tab { padding:6px 9px; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#475569; font-size:11px; font-weight:700; }
+    .kn-analysis-tab:hover { border-color:#059669; color:#047857; }
+    .kn-analysis-tab[aria-selected="true"] { background:#059669; border-color:#059669; color:#fff; }
+    .kn-analysis-point-label { display:inline-flex; align-items:center; gap:5px; margin-left:auto; color:#475569; font-size:11px; font-weight:700; }
+    .kn-analysis-point { min-width:7rem; max-width:12rem; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px; background:#fff; color:#0f172a; }
+    .kn-point-insight { padding:8px 10px; margin-bottom:10px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:7px; color:#065f46; font-size:11px; line-height:1.6; }
     /* ======================= CH06 ①: free-body diagram = kinetic diagram, moments about a point P ======================= */
     .fbd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
     .fbd-lbl { font-size: 11px; font-weight: 700; color: #475569; white-space: nowrap; }
@@ -415,29 +433,24 @@
           <button type="button" data-rot-preset="sp519" title="예제 5/19: 원 궤도를 도는 비행기 B의 조종사가 본 비행기 A" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">5/19 회전 관측자</button>
           <button type="button" data-rot-preset="arc" title="원호 모양 슬롯을 따라 움직이는 점: 상대가속도의 법선 성분 v_rel²/ρ 확인" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">원호 슬롯 (곡선 경로)</button>
         </span>
-        <span data-mode="kf" class="mode-off contents">
-          <span class="text-xs text-slate-400 mr-1 font-semibold hidden md:inline"><i class="fa-solid fa-book-open mr-1"></i>예제:</span>
-          <button type="button" data-kn-preset="kn_strike" title="자유 막대의 끝에 수직한 힘: ā = F/m, α = F(L/2)/Ī, 가속도 0인 점 (타격 중심)" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">막대 끝에 힘</button>
-          <button type="button" data-kn-preset="kn_couple" title="우력만 작용: ā = 0, α = M/Ī (G는 등속 직선운동)" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">우력만 작용</button>
-          <button type="button" data-kn-preset="kn_pendulum" title="고정축 회전: 수평 위치에서 놓은 막대 진자, α = 3g/2L, 핀 반력 mg/4" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">막대 진자 (고정축)</button>
-          <button type="button" data-kn-preset="kn_sp64" title="교재 예제 6/4: m = 7.5 kg, k_O = 295 mm, r̄ = 250 mm 진자를 수평에서 놓을 때 θ = 60°에서 베어링 힘 O = 155.6 N" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">6/4 진자 베어링 힘</button>
-          <button type="button" data-kn-preset="kn_roll" title="원판 중심을 미는 힘: 구름 가정 → 마찰력 확인 → 미끄럼 판정" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">원판 구름·미끄럼</button>
-          <button type="button" data-kn-preset="kn_crate" title="바닥 위 상자 밀기: 병진 조건 ΣM_G = 0, 앞뒤 바닥 반력과 전도 조건" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">상자 밀기 (병진)</button>
-        </span>
-        <span data-mode="kw" class="mode-off contents">
-          <span class="text-xs text-slate-400 mr-1 font-semibold hidden md:inline"><i class="fa-solid fa-book-open mr-1"></i>예제:</span>
-          <button type="button" data-kn-preset="kn_pend_energy" title="막대 진자: 핀 반력은 일을 하지 않음, T + V_g = 일정" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">막대 진자 (에너지 보존)</button>
-          <button type="button" data-kn-preset="kn_sp64_energy" title="교재 예제 6/4를 일-에너지로: ½I_Oω² = mg r̄ sin θ → θ = 60°에서 ω² = 48.8" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">6/4 진자 (에너지로 ω)</button>
-          <button type="button" data-kn-preset="kn_spring" title="스프링이 달린 진자: 탄성 위치에너지 V_e = ½kδ²" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">스프링 진자</button>
-          <button type="button" data-kn-preset="kn_roll_energy" title="구름에서는 마찰력이 일을 하지 않고, 미끄럼에서는 음의 일" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">원판 구름 (마찰의 일)</button>
-          <button type="button" data-kn-preset="kn_strike_energy" title="일정한 힘의 일 U = F·Δr_P, 병진·회전 운동에너지" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">막대 끝에 힘 (일 = F·Δr)</button>
-        </span>
-        <span data-mode="ki" class="mode-off contents">
-          <span class="text-xs text-slate-400 mr-1 font-semibold hidden md:inline"><i class="fa-solid fa-book-open mr-1"></i>예제:</span>
-          <button type="button" data-kn-preset="kn_impulse" title="막대 끝을 300 N × 0.02 s로 타격: v̄ = 1.5 m/s, ω = 7.5 rad/s, 그 뒤 운동량 보존" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">막대 끝 타격 (충격량)</button>
-          <button type="button" data-kn-preset="kn_percussion" title="핀에 매달린 막대를 타격 중심(2L/3)에서 치면 핀 반력 충격량 = 0" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">매달린 막대 타격 (타격 중심)</button>
-          <button type="button" data-kn-preset="kn_couple_imp" title="우력 10 N·m × 0.1 s: 각충격량 → ω, 선운동량은 그대로" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">우력 충격 (각운동량)</button>
-          <button type="button" data-kn-preset="kn_roll_mom" title="구름 바퀴: 마찰력의 선충격량과 각충격량" class="tap px-2.5 py-1 text-xs bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">원판 구름 (마찰 충격량)</button>
+        <span data-mode="kf kw ki" class="mode-off inline-flex items-center gap-2">
+          <label for="kn_preset_select" class="text-xs text-slate-300 font-semibold whitespace-nowrap"><i class="fa-solid fa-book-open mr-1"></i>CH06 공통 예시</label>
+          <select id="kn_preset_select" class="tap px-2 py-1 text-xs bg-slate-800 text-slate-100 rounded-md border border-slate-600 kn-case-select" aria-label="CH06 공통 예시 선택">
+            <option value="kn_default">기본 판 · 끝에 힘</option>
+            <option value="kn_strike">막대 끝에 힘 (지속)</option>
+            <option value="kn_impulse">막대 끝 타격 (0.02 s)</option>
+            <option value="kn_couple">판에 우력만 작용</option>
+            <option value="kn_couple_imp">원판에 짧은 우력</option>
+            <option value="kn_pendulum">막대 진자 (고정축)</option>
+            <option value="kn_sp64">교재 예제 6/4 · 진자</option>
+            <option value="kn_sp610">교재 예제 6/10 · 가이드 막대와 스프링</option>
+            <option value="kn_sp615">교재 예제 6/15 · 움직도르레</option>
+            <option value="kn_sp616">교재 예제 6/16 · 상자 충돌·넘어짐</option>
+            <option value="kn_spring">스프링 진자</option>
+            <option value="kn_roll">원판 구름·미끄럼</option>
+            <option value="kn_crate">바닥 위 상자 밀기</option>
+            <option value="kn_percussion">매달린 막대 타격</option>
+          </select>
         </span>
         <span class="w-px h-5 bg-slate-700 mx-1 hidden lg:inline-block"></span>
         <button id="wideToggle" onclick="toggleWideLayout()" title="화면 전체 폭 사용 / 기본 폭" class="hidden lg:inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white rounded-md transition font-medium border border-slate-700">
@@ -518,7 +531,7 @@
                   <input type="number" id="g_lbar_w" step="0.005" min="0.001" max="5" class="geom-in w-full px-2 py-1 border border-slate-300 rounded bg-white focus:ring-1 focus:ring-blue-500 focus:outline-none">
                 </div>
               </div>
-              <svg viewBox="0 0 230 112" class="w-full max-w-[260px] mx-auto block" role="img" aria-label="L-형 바 치수: 가로 막대 L1, 세로 막대 L2, 두께 w">
+              <svg viewBox="0 0 230 112" class="w-full kn-case-select mx-auto block" role="img" aria-label="L-형 바 치수: 가로 막대 L1, 세로 막대 L2, 두께 w">
                 <defs>
                   <marker id="geoAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
                 </defs>
@@ -1129,6 +1142,13 @@
               <div><label for="kn_lbar_w" class="in-lbl">두께 w (m)</label><input type="number" id="kn_lbar_w" step="any" class="in-num"></div>
             </div>
             <div id="kn_massinfo" class="bg-blue-50 border border-blue-200 rounded-lg p-2.5 text-[11px] text-blue-900 leading-relaxed"></div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <label class="flex items-center gap-2 cursor-pointer font-medium text-slate-700 whitespace-nowrap"><input type="checkbox" id="kn_Ibar_on" class="accent-blue-600"> Ī 직접 입력</label>
+                <div id="kn_Ibar_box" class="sub-off flex items-center gap-1"><label for="kn_Ibar" class="in-lbl mb-0 whitespace-nowrap">Ī (kg·m²)</label><input type="number" id="kn_Ibar" step="any" class="in-num" style="width: 6.5rem"></div>
+              </div>
+              <p class="text-[10px] text-slate-500 leading-relaxed">교재의 회전 반경 k̄를 쓸 때 (Ī = mk̄²), 또는 함께 병진만 하고 돌지 않는 질량을 m에 포함할 때 씁니다.</p>
+            </div>
 
             <div>
               <label for="kn_cons" class="font-medium text-slate-700 block mb-1">구속 조건 (운동의 종류)</label>
@@ -1138,6 +1158,8 @@
                 <option value="rail">병진 — 매끄러운 바닥 위 직선 운동 (6/3절)</option>
                 <option value="pin">고정축 회전 — 핀 O (6/4절)</option>
                 <option value="roll">구름 — 수평 바닥, 미끄럼 판정 (원판·링, 6/5절)</option>
+                <option value="guide">두 가이드 — 점 A는 수평, 점 B는 수직 가이드 (6/5절)</option>
+                <option value="cable">줄 위 구름 — 고정된 수직 줄을 따라 감김 (움직도르레, 원판·링)</option>
               </select>
             </div>
             <div id="kn_box_pin" class="sub-off bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
@@ -1147,6 +1169,20 @@
                 <div><label for="kn_pin_y" class="in-lbl">O : y (m)</label><input type="number" id="kn_pin_y" step="any" class="in-num"></div>
               </div>
               <p class="text-[10px] text-slate-500 leading-relaxed">핀 O는 고정 좌표계의 원점에 고정되고 강체는 O를 중심으로만 회전합니다. I<sub>O</sub> = Ī + m r̄² (평행축 정리).</p>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-700"><input type="checkbox" id="kn_floor" class="accent-slate-600"> 바닥 y = 0 (O 높이) — 물체가 닿으면 계산을 멈춤 (넘어짐·되돌아옴)</label>
+            </div>
+            <div id="kn_box_guide" class="sub-off bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div><label for="kn_guideA" class="in-lbl">점 A — 수평 가이드 (y = 0)</label><select id="kn_guideA" class="in-sel"></select></div>
+                <div><label for="kn_guideB" class="in-lbl">점 B — 수직 가이드 (x = 0)</label><select id="kn_guideB" class="in-sel"></select></div>
+              </div>
+              <p class="text-[10px] text-slate-500 leading-relaxed">강체 위의 점 A는 매끄러운 수평 가이드를, 점 B는 매끄러운 수직 가이드를 따라 움직입니다 (자유도 1: θ). 가이드 반력 R<sub>A</sub> (수직)와 R<sub>B</sub> (수평)는 순간중심 C = (x<sub>A</sub>, y<sub>B</sub>)를 지납니다. 두 가이드는 고정 좌표계의 원점에서 만납니다.</p>
+            </div>
+            <div id="kn_box_cable" class="sub-off bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div><label for="kn_cabL" class="in-lbl">처음 줄 길이 OC (m)</label><input type="number" id="kn_cabL" step="any" class="in-num"></div>
+              </div>
+              <p class="text-[10px] text-slate-500 leading-relaxed">왼쪽 줄은 원점 O에 고정되어 수직으로 내려오고, 원판은 이 줄을 따라 미끄러지지 않고 구릅니다 (접점 C의 속도 0 → v̄ = rω, 위 +). 줄의 장력 T는 C에서 위쪽으로 작용합니다. 다른 줄로 당기는 힘은 <b>작용점: G 기준 고정 위치</b>로 두면 접선점에서 돌지 않고 작용합니다.</p>
             </div>
             <div id="kn_box_roll" class="sub-off bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
               <div class="grid grid-cols-2 gap-2">
@@ -1319,10 +1355,10 @@
             <label data-mode="rot" title="회전 좌표계 x-y에 올라탄 관측자의 시점: 원점 B를 화면에 고정하고 x축을 오른쪽으로 두고 봅니다" class="mode-off tap flex items-center gap-1 h-7 text-[11px] font-semibold text-violet-700 bg-violet-50 px-2 rounded-md border border-violet-200 cursor-pointer mr-1">
               <input type="checkbox" id="rt_viewrot" class="accent-violet-600"> 회전 좌표계에서 보기
             </label>
-            <label data-mode="kf kw ki" title="재생 중에도 질량중심 G가 화면 가운데에 머물도록 시점을 따라 이동" class="mode-off tap flex items-center gap-1 h-7 text-[11px] font-semibold text-slate-600 bg-slate-50 px-2 rounded-md border border-slate-200 cursor-pointer">
+            <label id="kn-follow-control" data-mode="kf kw ki" title="재생 중에도 질량중심 G가 화면 가운데에 머물도록 시점을 따라 이동" class="mode-off tap flex items-center gap-1 h-7 text-[11px] font-semibold text-slate-600 bg-slate-50 px-2 rounded-md border border-slate-200 cursor-pointer">
               <input type="checkbox" id="kn_follow" checked class="accent-blue-600"> G 따라가기
             </label>
-            <span data-mode="kf kw ki" class="mode-off kn-seg mr-1" role="group" aria-label="강체를 눌렀을 때 하는 일">
+            <span id="kn-tool-control" data-mode="kf kw ki" class="mode-off kn-seg mr-1" role="group" aria-label="강체를 눌렀을 때 하는 일">
               <button type="button" id="kn_tool_force" aria-pressed="true" class="kn-seg-btn" title="강체를 누른 채 끌어 힘 추가 (화살표 ○·● 끌기로 수정)"><i class="fa-solid fa-arrow-right-long"></i> 힘</button>
               <button type="button" id="kn_tool_probe" aria-pressed="false" class="kn-seg-btn" title="강체를 클릭해 관찰점 추가 (속도·가속도 표시)"><i class="fa-solid fa-location-crosshairs"></i> 관찰점</button>
             </span>
@@ -1715,6 +1751,14 @@
           <button onclick="togglePanel('panel-kf-fbd')" class="panel-toggle" title="최소화 / 펼치기"><i class="fa-solid fa-minus"></i><i class="fa-solid fa-plus"></i></button>
         </div>
         <div class="panel-body">
+          <div class="kn-analysis-nav" role="tablist" aria-label="CH06 해석 방법">
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="kf" role="tab" aria-selected="false">1. 힘 · FBD</button>
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="kw" role="tab" aria-selected="false">2. 일과 에너지</button>
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="ki" role="tab" aria-selected="false">3. 충격량과 운동량</button>
+            <label class="kn-analysis-point-label">기준점 P
+              <select class="kn-analysis-point" aria-label="모멘트 기준점 P"></select>
+            </label>
+          </div>
           <p class="text-[11px] text-slate-500 mb-2 leading-relaxed">
             왼쪽은 떼어 낸 강체에 작용하는 <b class="text-amber-700">모든 힘 (외력 + 반력)</b>, 오른쪽은 그 힘들의 효과인 <b class="text-purple-700">$m\bar{\mathbf a}$ (G를 지나는 벡터)와 우력 $\bar I\alpha$</b>입니다.
             두 그림은 같은 힘의 계이므로 $\sum\mathbf F = m\bar{\mathbf a}$이고, <b>어느 점 P에 대해 모멘트를 잡아도</b> 왼쪽의 $\sum M_P$ = 오른쪽의 모멘트입니다.
@@ -1888,6 +1932,16 @@
           <button onclick="togglePanel('panel-kw-res')" class="panel-toggle" title="최소화 / 펼치기"><i class="fa-solid fa-minus"></i><i class="fa-solid fa-plus"></i></button>
         </div>
         <div class="panel-body">
+          <div class="kn-analysis-nav" role="tablist" aria-label="CH06 해석 방법">
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="kf" role="tab" aria-selected="false">1. 힘 · FBD</button>
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="kw" role="tab" aria-selected="false">2. 일과 에너지</button>
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="ki" role="tab" aria-selected="false">3. 충격량과 운동량</button>
+            <label class="kn-analysis-point-label">기준점 P
+              <select class="kn-analysis-point" aria-label="모멘트 기준점 P"></select>
+            </label>
+          </div>
+          <div id="kw_point_insight" class="kn-point-insight"></div>
+          <div id="kw_energy_parts" class="energy-hero" aria-label="운동에너지와 위치에너지의 구성"></div>
           <div id="kw_summary" class="res-summary mb-2"></div>
           <div class="kn-chart-title">에너지의 시간 변화 <span class="font-normal text-slate-400">— 그래프를 누르거나 끌면 그 시각으로 이동합니다</span></div>
           <div id="kw_legend" class="kn-legend"></div>
@@ -1971,6 +2025,15 @@
           <button onclick="togglePanel('panel-ki-res')" class="panel-toggle" title="최소화 / 펼치기"><i class="fa-solid fa-minus"></i><i class="fa-solid fa-plus"></i></button>
         </div>
         <div class="panel-body">
+          <div class="kn-analysis-nav" role="tablist" aria-label="CH06 해석 방법">
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="kf" role="tab" aria-selected="false">1. 힘 · FBD</button>
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="kw" role="tab" aria-selected="false">2. 일과 에너지</button>
+            <button type="button" class="kn-analysis-tab" data-kn-analysis="ki" role="tab" aria-selected="false">3. 충격량과 운동량</button>
+            <label class="kn-analysis-point-label">기준점 P
+              <select class="kn-analysis-point" aria-label="모멘트 기준점 P"></select>
+            </label>
+          </div>
+          <div id="ki_point_insight" class="kn-point-insight"></div>
           <div id="ki_summary" class="res-summary mb-2"></div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
@@ -2440,22 +2503,22 @@
         setParams({ vx0: 0, vy0: 0, ax: 0, ay: 0, omega0: 0, alpha: 0 });
       } else if (name === 'general') {
         initShape('potato');
-        setParams({ vx0: 1.0, vy0: 0.5, ax: 0.2, ay: 0.0, omega0: 2.0, alpha: 0.5 });
+        setParams({ vx0: 0, vy0: 0, ax: 0, ay: 0, omega0: 0, alpha: 0 });
       } else if (name === 'translation') {
         initShape('rectangle');
-        setParams({ vx0: 1.5, vy0: 0.5, ax: 0.2, ay: -0.2, omega0: 0, alpha: 0 });
+        setParams({ vx0: 0, vy0: 0, ax: 0, ay: 0, omega0: 0, alpha: 0 });
       } else if (name === 'rotation') {
         // Fixed-axis rotation about end B of the L-bar
         initShape('lbar');
         state.selectedRefId = 'B';
         state.eqPointId = 'A';
         refreshPointSelectors();
-        setParams({ vx0: 0, vy0: 0, ax: 0, ay: 0, omega0: 2.0, alpha: 1.0 });
+        setParams({ vx0: 0, vy0: 0, ax: 0, ay: 0, omega0: 0, alpha: 0 });
       } else if (name === 'rolling') {
-        // Rolling without slipping: v_O = -ω r, a_O = -α r (r = 0.30 m)
+        // Rolling constraint starts at rest: v_O = -ω r and a_O = -α r are both zero.
         initShape('wheel');
-        const r = state.geom.wheel.r, w0 = -4.0, al = -1.0;
-        setParams({ vx0: -w0 * r, vy0: 0, ax: -al * r, ay: 0, omega0: w0, alpha: al });
+        const r = state.geom.wheel.r;
+        setParams({ vx0: 0, vy0: 0, ax: 0, ay: 0, omega0: 0, alpha: 0 });
         state.groundY = -r;
       }
       resetViewOffset();
@@ -3763,7 +3826,7 @@
 
       // Pure rotation preset
       document.getElementById('btn_preset_pure_rot').addEventListener('click', () => {
-        setParams({ vx0: 0, vy0: 0, ax: 0, ay: 0, omega0: 3.0, alpha: 0 });
+        setParams({ vx0: 0, vy0: 0, ax: 0, ay: 0, omega0: 0, alpha: 0 });
         state.groundY = null;
         draw();
       });
@@ -5818,6 +5881,11 @@
     const kn = {
       shape: 'rect', dims: knClone(KN_DIMS_DEFAULT), m: 10,
       cons: 'free', pin: { x: -0.4, y: 0 }, pinKey: 'L', mus: 0.3, muk: 0.25,
+      // two guides: body point A slides on the horizontal guide y = 0, body point B on the vertical guide x = 0
+      guideA: 'L', guideB: 'G', gA: { x: -0.4, y: 0 }, gB: { x: 0, y: 0 },
+      cabL: 2,            // fixed cable: length O → C at t = 0 (the pulley rolls on the vertical cable x = 0 hanging from O)
+      floorStop: false,   // pin: the run ends when the body touches the floor y = 0 (through O)
+      Ibar: null,         // Ī typed directly (kg·m²); null = from the shape
       gravity: false, g: 9.81,
       th0: 0, v0x: 0, v0y: 0, w0: 0, T: 5,
       els: [], M: 0, Mt1: 0, Mt2: null,
@@ -5885,10 +5953,10 @@
     }
 
     function knProps() {
-      const g = knGeom(), m = kn.m, IG = m * g.k2;
+      const g = knGeom(), m = kn.m, IG = kn.Ibar > 0 ? kn.Ibar : m * g.k2;
       const P = { g, m, IG, R: g.R, r: g.r || 0 };
       if (kn.cons === 'pin') { const d2 = kn.pin.x * kn.pin.x + kn.pin.y * kn.pin.y; P.rbar = Math.sqrt(d2); P.IO = IG + m * d2; }
-      if (kn.cons === 'roll') P.IC = IG + m * P.r * P.r;
+      if (kn.cons === 'roll' || kn.cons === 'cable') P.IC = IG + m * P.r * P.r;
       if (kn.cons === 'rail') P.yRail = -Math.min(...g.verts.map(v => Vec.rot(v, kn.th0).y));
       return P;
     }
@@ -5913,8 +5981,13 @@
       return pts;
     }
     function knPinFromKey() {
-      if (kn.pinKey === 'custom') return;
       const all = knKeyPoints();
+      // guide points A, B: named points of the body (not rounded, so textbook lengths stay exact)
+      const ga = all.find(q => q[0] === kn.guideA) || all.find(q => q[0] === 'L') || all[0];
+      const gb = all.find(q => q[0] === kn.guideB) || all[0];
+      kn.guideA = ga[0]; kn.guideB = gb[0];
+      kn.gA = { x: ga[2], y: ga[3] }; kn.gB = { x: gb[2], y: gb[3] };
+      if (kn.pinKey === 'custom') return;
       const k = all.find(q => q[0] === kn.pinKey) || all.find(q => q[0] === 'L') || all[0];
       kn.pinKey = k[0];
       kn.pin = { x: r3(k[2]), y: r3(k[3]) };
@@ -5923,6 +5996,17 @@
     /* ---------- Equations of motion ---------- */
     const knOn = (t1, t2, t) => t >= t1 - 1e-9 && (t2 === null || t < t2 - 1e-9);
     const knEl = id => kn.els.find(e => e.id === id);
+    // Spring that only pushes ('comp': a bumper, acts once it is touched) or only pulls ('tens': a cord, goes slack)
+    const knSpringIdle = (e, dl) => (e.mode === 'comp' && dl > 0) || (e.mode === 'tens' && dl < 0);
+    // Body coordinates of the application point of a load element at the angle th
+    const knElP = (e, th) => (e.pframe === 'world' ? Vec.rot(e.p, -th) : e.p);
+
+    // Two guides (A on y = 0, B on x = 0): G = (−r_B,x, −r_A,y) is fixed by θ alone;
+    // v̄ = ω J and ā = α J + ω² K with J = (r_B,y, −r_A,x), K = (r_B,x, r_A,y)  (r_A, r_B: from G)
+    function knGuideKin(th) {
+      const rA = Vec.rot(kn.gA, th), rB = Vec.rot(kn.gB, th);
+      return { rA, rB, G: { x: -rB.x, y: -rA.y }, J: { x: rB.y, y: -rA.x }, K: { x: rB.x, y: rA.y } };
+    }
 
     // Initial state [x_G, y_G, θ, v̄x, v̄y, ω] for the constraint
     function knInitial(P) {
@@ -5931,6 +6015,8 @@
         const rho = Vec.rot({ x: -kn.pin.x, y: -kn.pin.y }, th);
         return [rho.x, rho.y, th, -kn.w0 * rho.y, kn.w0 * rho.x, kn.w0];
       }
+      if (kn.cons === 'guide') { const q = knGuideKin(th); return [q.G.x, q.G.y, th, kn.w0 * q.J.x, kn.w0 * q.J.y, kn.w0]; }
+      if (kn.cons === 'cable') return [P.r, -kn.cabL, th, 0, kn.v0y, kn.v0y / P.r];
       if (kn.cons === 'roll') return [0, P.r, th, kn.v0x, 0, -kn.v0x / P.r];
       if (kn.cons === 'rail') return [0, P.yRail, th, kn.v0x, 0, 0];
       if (kn.cons === 'trans') return [0, 0, th, kn.v0x, kn.v0y, 0];
@@ -5945,6 +6031,11 @@
       } else if (kn.cons === 'roll') {
         s[1] = P.r; s[4] = 0;
         if (mode === 0) s[3] = -s[5] * P.r;
+      } else if (kn.cons === 'guide') {
+        const q = knGuideKin(s[2]);
+        s[0] = q.G.x; s[1] = q.G.y; s[3] = s[5] * q.J.x; s[4] = s[5] * q.J.y;
+      } else if (kn.cons === 'cable') {   // rolls on the fixed vertical cable x = 0 without slipping: ȳ − ȳ₀ = r(θ − θ₀)
+        s[0] = P.r; s[1] = -kn.cabL + P.r * (s[2] - kn.th0); s[3] = 0; s[4] = s[5] * P.r;
       } else if (kn.cons === 'trans' || kn.cons === 'rail') {
         s[2] = kn.th0; s[5] = 0;
         if (kn.cons === 'rail') { s[1] = P.yRail; s[4] = 0; }
@@ -5958,12 +6049,14 @@
       const rot = v => ({ x: v.x * c - v.y * sn, y: v.x * sn + v.y * c });
       const out = [];
       kn.els.forEach(e => {
-        const r = rot(e.p), at = { x: G.x + r.x, y: G.y + r.y };
+        // pframe 'world': the point keeps its place relative to G (e.g. where a cable leaves a pulley) instead of turning with the body
+        const r = e.pframe === 'world' ? { x: e.p.x, y: e.p.y } : rot(e.p), at = { x: G.x + r.x, y: G.y + r.y };
         let F = ZERO, on = true, ext = null;
         if (e.type === 'spring') {
           const d = Vec.sub(at, e.A), L = Vec.len(d), dl = L - e.L0;
-          F = L > 1e-12 ? Vec.mul(d, -e.k * dl / L) : ZERO;
-          ext = { L, dl };
+          const idle = knSpringIdle(e, dl);   // a one-sided spring that does not touch / is slack
+          F = L > 1e-12 && !idle ? Vec.mul(d, -e.k * dl / L) : ZERO;
+          ext = { L, dl, idle };
         } else {
           on = knOn(e.t1, e.t2, t);
           if (on) F = e.frame === 'body' ? rot(e.F) : { x: e.F.x, y: e.F.y };
@@ -6012,8 +6105,45 @@
         D.reac.push({ key: 'N', kind: 'rforce', F: { x: 0, y: N }, at: C, r: rc, Mz: 0 });
         D.reac.push({ key: 'Ff', kind: 'rforce', F: { x: Ff, y: 0 }, at: C, r: rc, Mz: 0 });
         Object.assign(D, { N, Ff, FReq, alR, vSlip: s[3] + w * r, Cpt: C });
+      } else if (kn.cons === 'guide') {
+        // R_A (vertical) and R_B (horizontal) both pass through the instantaneous centre C = (x_A, y_B):
+        // ΣM_C = Īα + r_G/C × m ā with ā = αJ + ω²K  →  α = (ΣM_C − m ω² r_G/C × K) / I_C,  I_C = Ī + m|r_G/C|²
+        const q = knGuideKin(s[2]), rA = q.rA, rB = q.rB;
+        const IC = P.IG + m * (rA.x * rA.x + rB.y * rB.y);
+        const MC = SMG - rA.x * SFy + rB.y * SFx;
+        const MW = m * w * w * (rB.y * rB.x - rA.x * rA.y);   // m ω² (r_G/C × K)
+        D.al = (MC - MW) / IC;
+        D.ax = D.al * q.J.x + w * w * q.K.x; D.ay = D.al * q.J.y + w * w * q.K.y;
+        const RA = m * D.ay - SFy, RB = m * D.ax - SFx;
+        D.reac.push({ key: 'RA', kind: 'rforce', F: { x: 0, y: RA }, at: Vec.add(G, rA), r: rA, Mz: 0 });
+        D.reac.push({ key: 'RB', kind: 'rforce', F: { x: RB, y: 0 }, at: Vec.add(G, rB), r: rB, Mz: 0 });
+        Object.assign(D, { RA, RB, IC, MC, MW, Cpt: { x: G.x + rA.x, y: G.y + rB.y } });
+      } else if (kn.cons === 'cable') {
+        // rolls on the fixed cable x = 0: C = contact point (left of G), ā = (0, rα); T is the cable tension at C
+        // (H = −ΣF_x keeps G on its vertical line; 0 when every load is vertical)
+        const r = P.r, MC = SMG + r * SFy;
+        D.al = MC / P.IC; D.ax = 0; D.ay = r * D.al;
+        const T = m * D.ay - SFy, H = -SFx, C = { x: G.x - r, y: G.y };
+        D.reac.push({ key: 'T', kind: 'rforce', F: { x: H, y: T }, at: C, r: { x: -r, y: 0 }, Mz: 0 });
+        Object.assign(D, { T, H, MC, Cpt: C });
       }
       return D;
+    }
+
+    // Stops that end the run (each value is ≥ 0 while allowed): ends of the two guides, the fixed end O of the
+    // cable, the floor under a pinned body. `fixed`: the sign is fixed (otherwise the side at t = 0 is kept).
+    function knStops(s, P) {
+      if (kn.cons === 'guide') {
+        const q = knGuideKin(s[2]);
+        return [{ v: q.rA.x - q.rB.x, msg: 'A가 수직 가이드 (x = 0)에 닿았습니다' }, { v: q.rB.y - q.rA.y, msg: 'B가 수평 가이드 (y = 0)에 닿았습니다' }];
+      }
+      if (kn.cons === 'cable') return [{ v: -s[1], fixed: true, msg: '도르레가 줄의 고정점 O까지 올라갔습니다' }];
+      if (kn.cons === 'pin' && kn.floorStop) {   // one condition per corner (a corner at the pin stays on the floor)
+        const g = P.g, msg = '물체가 바닥 (y = 0)에 닿았습니다';
+        if (g.kind === 'round') return [{ v: s[1] - g.r, fixed: true, msg }];
+        return g.verts.map(v => ({ v: s[1] + Vec.rot(v, s[2]).y, fixed: true, msg }));
+      }
+      return [];
     }
 
     // Rolling: does the wheel roll (0) or slip (±1) from this state? (slip velocity ≈ 0)
@@ -6081,7 +6211,11 @@
         return out;
       };
       const ts = [0], S = [s], modes = [mode];
-      let t = 0, bi = 0, liftoff = false, guard = 0;
+      let t = 0, bi = 0, liftoff = false, guard = 0, stop = null;
+      // stops: a condition that starts on the wrong side (or on the line, when its side is free) is not checked
+      const tolS = 1e-7 * P.R;
+      const sg0 = knStops(s0, P).map(c => (c.fixed ? (c.v >= -tolS ? 1 : 0) : (Math.abs(c.v) > tolS ? Math.sign(c.v) : 0)));
+      const stopVals = S1 => knStops(S1, P).map((c, i) => ({ v: c.v * sg0[i], msg: c.msg, on: sg0[i] !== 0 }));
       while (t < T - 1e-10 && guard++ < 100000) {
         while (bi < bps.length && bps[bi] <= t + 1e-10) bi++;
         let h = Math.min(h0, T - t);
@@ -6105,10 +6239,23 @@
             }
           }
         }
+        if (sg0.some(Boolean)) {   // a stop was reached inside this step: end the run there
+          const after = stopVals(sn);
+          let k = -1;
+          after.forEach((c, i) => { if (c.on && c.v < -tolS && (k < 0 || c.v < after[k].v)) k = i; });
+          if (k >= 0) {
+            const v0 = stopVals(s)[k].v, v1 = after[k].v;
+            const f = v0 - v1 > 1e-15 ? Math.min(Math.max(v0 / (v0 - v1), 0), 1) : 1;
+            h *= f;
+            if (h > 1e-12) { sn = knProject(rk4(s, h, tm, mode), mode, P); t += h; ts.push(t); S.push(sn); modes.push(mode); }
+            stop = after[k].msg;
+            break;
+          }
+        }
         if (h > 0) { t += h; ts.push(t); S.push(sn); modes.push(mode); s = sn; }
         else { S[S.length - 1] = sn; modes[modes.length - 1] = mode; s = sn; }
       }
-      return { P, ts, S, modes, NS, keys, kinds, Tend: t, liftoff };
+      return { P, ts, S, modes, NS, keys, kinds, Tend: t, liftoff, stop };
     }
 
     function knTraj() {
@@ -6154,7 +6301,7 @@
     }
     function knTracked(st) {
       const out = [];
-      kn.els.forEach(e => out.push({ id: e.id, name: `${e.id} 작용점`, p: e.p, color: e.type === 'spring' ? KN_COL.S : KN_COL.F, ...knPointKin(st, e.p) }));
+      kn.els.forEach(e => { const p = knElP(e, st.s[2]); out.push({ id: e.id, name: `${e.id} 작용점`, p, color: e.type === 'spring' ? KN_COL.S : KN_COL.F, ...knPointKin(st, p) }); });
       kn.probes.forEach(pr => out.push({ id: pr.id, name: `관찰점 ${pr.id}`, p: pr.p, color: pr.color, probe: true, ...knPointKin(st, pr.p) }));
       return out;
     }
@@ -6164,8 +6311,8 @@
       let V = 0;
       kn.els.forEach(e => {
         if (e.type !== 'spring') return;
-        const r = Vec.rot(e.p, S[2]), L = Math.hypot(S[0] + r.x - e.A.x, S[1] + r.y - e.A.y);
-        V += 0.5 * e.k * (L - e.L0) * (L - e.L0);
+        const r = e.pframe === 'world' ? e.p : Vec.rot(e.p, S[2]), L = Math.hypot(S[0] + r.x - e.A.x, S[1] + r.y - e.A.y);
+        if (!knSpringIdle(e, L - e.L0)) V += 0.5 * e.k * (L - e.L0) * (L - e.L0);
       });
       return V;
     }
@@ -6192,7 +6339,7 @@
       const pts = [];
       for (let i = 0; i < n; i += step) pts.push({ x: tr.S[i][0], y: tr.S[i][1] });
       pts.push({ x: tr.S[n - 1][0], y: tr.S[n - 1][1] });
-      if (kn.cons === 'pin') pts.push(ZERO);
+      if (kn.cons === 'pin' || kn.cons === 'guide' || kn.cons === 'cable') pts.push(ZERO);
       kn.els.forEach(e => { if (e.type === 'spring') pts.push(e.A); });
       if (kn.cons === 'roll' || kn.cons === 'rail') pts.push({ x: pts[0].x, y: -0.4 * P.R });
       return bboxOf(pts, 1.6 * P.R);
@@ -6305,8 +6452,44 @@
       for (let x = hatch0; x < W + 14; x += 14) { ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x - 8, gy + 8); ctx.stroke(); }
       ctx.fillStyle = '#94a3b8';
       ctx.font = "11px Inter, 'Noto Sans KR', sans-serif";
-      const txt = kn.cons === 'roll' ? `바닥: μs = ${fq(kn.mus)}, μk = ${fq(kn.muk)}` : '매끄러운 바닥 (병진 구속)';
+      const txt = kn.cons === 'roll' ? `바닥: μs = ${fq(kn.mus)}, μk = ${fq(kn.muk)}` : kn.cons === 'pin' ? '바닥 y = 0 (물체가 닿으면 계산을 멈춤)' : '매끄러운 바닥 (병진 구속)';
       ctx.fillText(txt, W - ctx.measureText(txt).width - 10, gy + 20);
+      ctx.restore();
+    }
+
+    // Two guides (slots y = 0 and x = 0) or the fixed cable O → C; cables of loads whose point stays put
+    // relative to G (pframe 'world') are drawn along the force out of the view
+    function drawKnSupports(st) {
+      const W = state.viewW, H = state.viewH, s = st.s, o = worldToPixel(0, 0);
+      ctx.save();
+      ctx.font = "11px Inter, 'Noto Sans KR', sans-serif";
+      if (kn.cons === 'guide') {
+        const hw = 7;
+        ctx.fillStyle = 'rgba(100, 116, 139, 0.16)';
+        ctx.fillRect(-10, o.py - hw, W + 20, 2 * hw); ctx.fillRect(o.px - hw, -10, 2 * hw, H + 20);
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        [-hw, hw].forEach(d => { ctx.moveTo(-10, o.py + d); ctx.lineTo(W + 10, o.py + d); ctx.moveTo(o.px + d, -10); ctx.lineTo(o.px + d, H + 10); });
+        ctx.stroke();
+        ctx.fillStyle = '#94a3b8';
+        const t1 = '수평 가이드 (A, 매끄러움)', t2 = '수직 가이드 (B, 매끄러움)';
+        ctx.fillText(t1, W - ctx.measureText(t1).width - 10, o.py + hw + 14);
+        ctx.save(); ctx.translate(o.px + hw + 13, H - 14 - ctx.measureText(t2).width); ctx.rotate(Math.PI / 2); ctx.fillText(t2, 0, 0); ctx.restore();
+      } else if (kn.cons === 'cable') {
+        const c = worldToPixel(s[0] - st.P.r, s[1]);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(o.px - 26, o.py); ctx.lineTo(o.px + 26, o.py); ctx.stroke();
+        ctx.lineWidth = 1;
+        for (let x = -24; x <= 26; x += 7) { ctx.beginPath(); ctx.moveTo(o.px + x, o.py); ctx.lineTo(o.px + x - 6, o.py - 7); ctx.stroke(); }
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(o.px, o.py); ctx.lineTo(c.px, c.py); ctx.stroke();
+      }
+      st.D.loads.forEach(L => {
+        if (L.kind !== 'force' || L.e.pframe !== 'world' || !L.on || Vec.len(L.F) < 1e-12) return;
+        const a = worldToPixel(L.at.x, L.at.y), u = Vec.unit(L.F), far = 3 * (W + H);
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(a.px + u.x * far, a.py - u.y * far); ctx.stroke();
+      });
       ctx.restore();
     }
 
@@ -6377,13 +6560,20 @@
       drawGrid();
       const Px = p => worldToPixel(p.x, p.y);
       const obstacles = [{ x: 6, y: 6, w: 150, h: 30 }, { x: W - 48, y: 4, w: 44, h: 44 }];
-      if (kn.cons === 'roll' || kn.cons === 'rail') drawKnFloor();
+      if (kn.cons === 'roll' || kn.cons === 'rail' || (kn.cons === 'pin' && kn.floorStop)) drawKnFloor();
+      drawKnSupports(st);
       if (kn.show.path) drawKnPaths(st);
       const hit = { heads: [], points: [], anchors: [], probes: [] };
       D.loads.forEach(L => {
         if (L.kind !== 'spring') return;
         const a = Px(L.e.A);
-        drawKnSpring(a, Px(L.at), KN_COL.S);
+        if (L.ext.idle && L.e.mode === 'comp') {   // bumper not touched yet: the spring at its free length, then a gap
+          const d = Vec.sub(L.at, L.e.A), Ld = Vec.len(d);
+          drawKnSpring(a, Px(Ld > 1e-12 ? Vec.add(L.e.A, Vec.mul(d, Math.min(1, L.e.L0 / Ld))) : L.at), KN_COL.S);
+        } else if (L.ext.idle) {   // slack cord
+          drawGroundPivot(a);
+          drawPolyline([a, Px(L.at)], KN_COL.S, 1.5, [3, 4], 0.7);
+        } else drawKnSpring(a, Px(L.at), KN_COL.S);
         hit.anchors.push({ id: L.key, px: a.px, py: a.py });
       });
       drawKnBody(st);
@@ -6415,7 +6605,7 @@
             hit.points.push({ id: L.key, px: from.px, py: from.py, color: KN_COL.F });
           } else if (L.kind === 'spring') {
             const from = Px(L.at);
-            arrowFrom(from, L.F, KF, KN_COL.S, 2.6, 11, `${L.key} = ${fq(Vec.len(L.F))} N`, 1);
+            if (Vec.len(L.F) > 1e-12) arrowFrom(from, L.F, KF, KN_COL.S, 2.6, 11, `${L.key} = ${fq(Vec.len(L.F))} N`, 1);
             hit.points.push({ id: L.key, px: from.px, py: from.py, color: KN_COL.S });
           } else if (L.kind === 'couple' && Math.abs(kn.M) > 1e-12) {
             // drawn where the user put it (G by default); the ◆ handle sits at its centre, or on the arc while it is at G
@@ -6434,7 +6624,7 @@
       if (kn.show.R) {
         D.reac.forEach(r => {
           if (r.kind === 'rcouple') {
-            if (Math.abs(r.Mz) > 1e-9) drawSpinArrow(Gp.px, Gp.py, 68, r.Mz, KN_COL.R, `C = ${fq(r.Mz)} N·m${spinSym(r.Mz)} (구속 우력)`, -Math.PI * 0.75);
+            if (!(kn.cons === 'rail' && feet) && Math.abs(r.Mz) > 1e-9) drawSpinArrow(Gp.px, Gp.py, 68, r.Mz, KN_COL.R, `C = ${fq(r.Mz)} N·m${spinSym(r.Mz)} (구속 우력)`, -Math.PI * 0.75);
             return;
           }
           if (r.key === 'N' && kn.cons === 'rail' && feet) {
@@ -6448,8 +6638,11 @@
           let lbl;
           if (r.key === 'R') lbl = `R_O = ${fq(Vec.len(r.F))} N`;
           else if (r.key === 'N') lbl = `N = ${fq(r.F.y)} N`;
+          else if (r.key === 'RA') lbl = `R_A = ${fq(r.F.y)} N`;
+          else if (r.key === 'RB') lbl = `R_B = ${fq(r.F.x)} N`;
+          else if (r.key === 'T') lbl = `T = ${fq(r.F.y)} N (케이블)`;
           else lbl = `F = ${fq(Math.abs(r.F.x))} N (${st.mode === 0 ? '정지' : '운동'} 마찰)`;
-          arrowFrom(from, r.F, KF, KN_COL.R, 2.6, 11, lbl, 1);
+          if (Vec.len(r.F) > 1e-12) arrowFrom(from, r.F, KF, r.key === 'T' && r.F.y < 0 ? '#fb7185' : KN_COL.R, 2.6, 11, lbl, 1);
         });
       }
       if (kn.show.SF) {
@@ -6514,10 +6707,22 @@
 
       // ---- markers on top: pin, contact point, application points, handles, probes, G ----
       if (kn.cons === 'pin') { drawJoint(Op, '#cbd5e1'); queueLabel('O (핀)', '#cbd5e1', Op.px, Op.py, Math.PI * 0.75, 0, NAME_FONT); }
-      if (kn.cons === 'roll' && D.Cpt) {
+      if ((kn.cons === 'roll' || kn.cons === 'cable') && D.Cpt) {
         const cp = Px(D.Cpt);
         ctx.save(); ctx.beginPath(); ctx.arc(cp.px, cp.py, 4, 0, TAU); ctx.fillStyle = '#e2e8f0'; ctx.fill(); ctx.restore();
         queueLabel('C', '#e2e8f0', cp.px, cp.py, Math.PI * 0.75, 0, NAME_FONT);
+      }
+      if (kn.cons === 'cable') { drawJoint(Op, '#cbd5e1', 4); queueLabel('O (줄의 고정점)', '#cbd5e1', Op.px, Op.py, Math.PI * 0.75, 0, NAME_FONT); }
+      if (kn.cons === 'guide') {
+        [['A', kn.gA, Math.PI * 0.75], ['B', kn.gB, -Math.PI * 0.25]].forEach(([nm, pb, dir]) => {
+          const q = Px(knPointKin(st, pb).pos);
+          ctx.save();
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(q.px - 9, q.py - 7, 18, 14, 3); else ctx.rect(q.px - 9, q.py - 7, 18, 14);
+          ctx.fill(); ctx.stroke(); ctx.restore();
+          drawJoint(q, '#e2e8f0', 3.5);
+          queueLabel(nm, '#e2e8f0', q.px, q.py, dir, 0, NAME_FONT);
+        });
       }
       hit.anchors.forEach(q => {
         const on = hov === `anchor:${q.id}`;
@@ -6561,12 +6766,14 @@
 
       // ---- warnings, legend, labels, panels ----
       if (st.tr.liftoff && st.t >= kn.Tend - 1e-9) obstacles.push(drawCenterMessage(`N < 0: 바퀴가 바닥에서 떨어집니다 — 계산은 t = ${fq(kn.Tend)} s까지`));
+      else if (st.tr.stop && st.t >= kn.Tend - 1e-9) obstacles.push(drawCenterMessage(`${st.tr.stop} — 계산은 t = ${fq(kn.Tend)} s까지`));
+      else if (kn.cons === 'cable' && D.T < -1e-9) obstacles.push(drawCenterMessage('T < 0: 케이블이 물체를 밀어야 합니다 (실제로는 줄이 느슨해짐)'));
       else if (feet && (feet.NA < 0 || feet.NB < 0)) obstacles.push(drawCenterMessage(`${feet.NA < 0 ? 'N_A' : 'N_B'} < 0: 실제 상자라면 넘어집니다 (병진 가정이 성립하지 않음)`));
       const items = [];
       if (kn.show.F) items.push([KN_COL.F, '작용 힘 F (○ 끌기: 크기·방향, ● 끌기: 작용점)', 'F']);
       if (kn.show.F && kn.els.some(e => e.type === 'spring')) items.push([KN_COL.S, '스프링 힘', '스프링']);
       if (kn.show.W && kn.gravity) items.push([KN_COL.W, '무게 W = mg', 'W']);
-      if (kn.show.R && D.reac.length) items.push([KN_COL.R, '반력 (핀 · 바닥 · 마찰 · 구속 우력)', '반력']);
+      if (kn.show.R && D.reac.length) items.push([KN_COL.R, kn.cons === 'guide' ? '가이드 반력 R_A, R_B' : kn.cons === 'cable' ? '케이블 장력 T' : '반력 (핀 · 바닥 · 마찰 · 구속 우력)', '반력']);
       if (kn.show.SF) items.push([KN_COL.SF, '합력 ΣF · ΣM_G (반력 포함)', 'ΣF']);
       if (kn.show.kd) items.push([KN_COL.kd, '운동 선도 m ā, Ī α', 'm ā', true]);
       if (kn.show.v) items.push([KN_COL.v, 'v̄ (질량중심 속도)', 'v̄']);
@@ -6658,11 +6865,11 @@
       return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p10;
     }
     const knDefaultForce = () => ({ x: knNice(0.7 * knTraj().P.R / Math.max(kn.sc.kF, 1e-12)), y: 0 });
-    function knMakeForce(p, F, frame = 'fixed', t1 = 0, t2 = null) {
-      return { id: `F${kn.nextF++}`, type: 'force', p: { x: p.x, y: p.y }, F: { x: F.x, y: F.y }, frame, t1, t2 };
+    function knMakeForce(p, F, frame = 'fixed', t1 = 0, t2 = null, pframe = 'body') {
+      return { id: `F${kn.nextF++}`, type: 'force', p: { x: p.x, y: p.y }, F: { x: F.x, y: F.y }, frame, t1, t2, pframe };
     }
-    function knMakeSpring(p, A, k, L0) {
-      return { id: `S${kn.nextS++}`, type: 'spring', p: { x: p.x, y: p.y }, A: { x: A.x, y: A.y }, k, L0 };
+    function knMakeSpring(p, A, k, L0, mode = 'both') {
+      return { id: `S${kn.nextS++}`, type: 'spring', p: { x: p.x, y: p.y }, A: { x: A.x, y: A.y }, k, L0, mode };
     }
 
     function knPointerDown(p, e) {
@@ -6698,12 +6905,12 @@
       const e = d.kind === 'probe' ? kn.probes.find(q => q.id === d.id) : knEl(d.id);
       if (!e) return;
       if (d.kind === 'fhead') {
-        const tail = Vec.add(G, Vec.rot(e.p, th));
+        const tail = Vec.add(G, Vec.rot(knElP(e, th), th));
         const Fw = knRoundF(Vec.mul(Vec.sub(w, tail), 1 / d.kF));
         e.F = e.frame === 'body' ? knRoundF(Vec.rot(Fw, -th)) : Fw;
       } else if (d.kind === 'fpoint') {
         const pb = knSnapBody(knPixelToBody(p.x, p.y), Infinity);
-        if (pb) e.p = { x: r3(pb.x), y: r3(pb.y) };
+        if (pb) { const q = e.pframe === 'world' ? Vec.rot(pb, th) : pb; e.p = { x: r3(q.x), y: r3(q.y) }; }
       } else if (d.kind === 'anchor') {
         e.A = { x: r3(w.x), y: r3(w.y) };
       } else if (d.kind === 'probe') {
@@ -6799,6 +7006,32 @@
       kn_sp64_energy: { shape: 'bar', dims: { L: 0.54249 }, m: 7.5, cons: 'pin', pin: [-0.25, 0], gravity: true, T: 2, follow: false, tAtThetaDeg: -60, els: [],
         note: '<b>교재 예제 6/4 — 에너지로 ω 구하기</b> — 핀 반력은 일을 하지 않으므로 운동에너지는 중력이 한 일과 같습니다: ½I<sub>O</sub>ω² = mg r̄ sin θ. ' +
           'θ = 60°에서 ω² = 2(7.5)(9.81)(0.25) sin 60° / (7.5 × 0.295²) = 48.8 (rad/s)² → ω = 6.99 rad/s (교재 해답과 같음). 시간을 <b>θ = −60° (교재의 60°) 순간</b>에 맞춰 두었습니다. 같은 진자를 가는 막대 (L = 542.5 mm)로 바꾸어 계산합니다 (m, I<sub>O</sub>, r̄가 같음).' },
+      // Sample Problem 6/10 (U.S. units → SI): 4-ft slender bar, 40 lb, mass centre B = G in the smooth vertical guide,
+      // end A in the smooth horizontal guide; A meets the spring (30 lb/in) after moving 18 in. Released from rest 0.5°
+      // from the vertical. θ here is the angle of the bar axis A → D from the horizontal: the book's θ = 90° − θ.
+      kn_sp610: { shape: 'bar', dims: { L: 1.2192 }, m: 18.144, cons: 'guide', guide: ['L', 'G'], gravity: true, th0Deg: 89.5, T: 1.5, follow: false, tAtThetaDeg: 60, fbdPt: 'IC',
+        els: [{ type: 'spring', p: [-0.6096, 0], A: [-0.7572, 0], k: 5254, L0: 0.3, mode: 'comp' }],
+        note: '<b>교재 예제 6/10</b> — 길이 4 ft (1.219 m), 무게 40 lb (m = 18.14 kg)인 가는 막대의 질량중심 B는 매끄러운 <b>수직 가이드</b>를, 끝 A는 매끄러운 <b>수평 가이드</b>를 따라 움직입니다 (구속 조건: 두 가이드). 거의 수직 (교재 θ ≈ 0)에서 가만히 놓으면 A가 왼쪽으로 18 in (0.457 m) 움직인 뒤 스프링 S1 (k = 30 lb/in = 5254 N/m, <b>압축만</b> — 닿을 때만 미는 범퍼)을 누릅니다. ' +
+          '가이드 반력 R<sub>A</sub> (수직)와 R<sub>B</sub> (수평)는 순간중심 C = (x<sub>A</sub>, y<sub>B</sub>)를 지나므로 C에 대한 모멘트에서 빠집니다. 여기 θ는 막대 축 (A → D)이 수평과 이루는 각이므로 <b>교재 θ = 90° − θ</b>이며, 0.5° 기울어진 위치에서 출발합니다. 시간을 <b>교재 θ = 30° (여기 θ = 60°) 순간</b>에 맞춰 두었습니다.<br>' +
+          '교재 해답: θ = 30°에서 ω = 2.72 rad/s, B가 수평면에 닿을 때 v<sub>B</sub> = 6.50 ft/s = 1.98 m/s (스프링 압축 6 in) — 끝까지 재생해 확인하세요. 가이드 반력은 일을 하지 않으므로 T + V<sub>g</sub> + V<sub>e</sub> = 일정입니다 (② 탭).' },
+      // Sample Problem 6/15: pulley E (30 kg, k̄ = 250 mm, r = 375 mm) carries the 40-kg load D, which translates with the
+      // centre: one body with m = 70 kg and Ī = 30 × 0.25² = 1.875 kg·m² (D does not turn). The left cable is fixed at O
+      // (the world origin), F = 380 N on the right cable, D moves down at 1.2 m/s at t = 0.
+      kn_sp615: { shape: 'disk', dims: { r: 0.375 }, m: 70, Ibar: 1.875, cons: 'cable', cabL: 6, gravity: true, v0y: -1.2, T: 5, follow: true, fbdPt: 'C',
+        els: [{ type: 'force', p: [0.375, 0], F: [0, 380], pframe: 'world' }],
+        note: '<b>교재 예제 6/15</b> — 도르레 E (30 kg, 회전 반경 k̄ = 250 mm, 반지름 r = 375 mm)가 40 kg 하중 D를 들고 있습니다. 왼쪽 줄은 고정점 O에 묶여 있고, 오른쪽 줄 끝은 드럼이 <b>일정한 힘 F = 380 N</b>으로 당깁니다 (F1, 작용점: 오른쪽 접선점 — G 기준 고정 위치). 처음에 D는 1.2 m/s로 내려가고 있습니다. ' +
+          'D는 도르레 중심과 함께 병진만 하므로 <b>m = 30 + 40 = 70 kg, Ī = 30 × 0.25² = 1.875 kg·m² (직접 입력)</b>인 한 물체로 계산합니다. 구속 조건 <b>고정 줄 위 구름</b>: 줄이 미끄러지지 않으므로 접점 C의 속도가 0 → v̄ = rω, 오른쪽 줄 끝은 중심의 2배 움직입니다.<br>' +
+          '교재 해답 (5 s 뒤): ω₂ = 8.53 rad/s (반시계), v<sub>D</sub> = 3.20 m/s (위), O의 장력 T = 368 N. ③ 탭의 고정점 O에 대한 각운동량 식 (H<sub>O</sub>)₀ + Σ∫M<sub>O</sub> dt = H<sub>O</sub>가 교재 풀이와 같은 식입니다 (T는 O를 지나 모멘트 0).' },
+      // Sample Problem 6/16: block c wide, b high (b = c = 0.6 m, m = 20 kg) slides left at v₁ and hits the small step O at
+      // its lower left corner, then pivots about O. Shown from just after the impact: ω₂ = 3v₁b / [2(b² + c²)] with
+      // v₁ = v_min = 2√[(g/3)(1 + c²/b²)(√(b² + c²) − b)] (just reaches the balanced position).
+      kn_sp616: { shape: 'rect', dims: { b: 0.6, h: 0.6 }, m: 20, cons: 'pin', pinKey: 'BL', floor: true, gravity: true, T: 2, follow: false, fbdPt: 'O', els: [],
+        w0: 3 * 0.6 * (2 * Math.sqrt(9.81 / 3 * 2 * (Math.SQRT2 * 0.6 - 0.6))) / (2 * 0.72),
+        note: '<b>교재 예제 6/16</b> — 너비 c, 높이 b인 균일한 상자 (여기서 b = c = 0.6 m, m = 20 kg)가 v₁로 왼쪽으로 미끄러지다가 왼쪽 아래 모서리가 작은 단차 O에 부딪힙니다 (튀어 오르지 않음). ' +
+          '<b>충돌 순간</b>: O의 큰 충격력은 O에 대한 모멘트가 0이므로 O에 대한 각운동량이 보존됩니다 — m v₁ (b/2) = I<sub>O</sub>ω₂, I<sub>O</sub> = m(b² + c²)/3 → ω₂ = 3v₁b / [2(b² + c²)]. ' +
+          '시뮬레이션은 <b>충돌 직후</b>부터이며, O를 핀으로 하는 고정축 회전 (처음 각속도 ω₀ = ω₂, 바닥에 닿으면 정지)입니다.<br>' +
+          '<b>충돌 뒤</b>: 핀 반력은 일을 하지 않으므로 ½I<sub>O</sub>ω₂² = mg(√(b² + c²) − b)/2 일 때 G가 O 바로 위인 정상 위치에 겨우 도달합니다 → 최소 속도 v₁ = 2√[(g/3)(1 + c²/b²)(√(b² + c²) − b)] = 2.550 m/s, ω₂ = 3.187 rad/s (지금 값). ' +
+          '충돌 에너지 손실률 n = 1 − 3b²/[4(b² + c²)] = 62.5 % (b = c, 교재 해답). ω₀를 조금 키우면 상자가 넘어가고 (θ = 90°에서 바닥에 닿음), 줄이면 되돌아옵니다. (시뮬레이터의 가로 폭 b = 교재 c, 세로 높이 h = 교재 b)' },
       kn_crate: { shape: 'rect', dims: { b: 0.6, h: 1.0 }, m: 20, cons: 'rail', gravity: true, T: 3, follow: true, fbdPt: 'A',
         els: [{ type: 'force', p: [-0.3, 0.4], F: [60, 0] }],
         note: '<b>병진: 바닥 위의 상자 밀기</b> — 매끄러운 바닥 위의 상자 (0.6 m × 1.0 m, m = 20 kg)를 뒤쪽 위 (G에서 0.4 m 위)에서 P = 60 N으로 밉니다. 병진이므로 α = 0 → ā = P/m = 3 m/s². ΣM<sub>G</sub> = 0이 되도록 바닥이 앞쪽 모서리를 더 세게 받칩니다: N<sub>A</sub> (뒤) = 58.1 N, N<sub>B</sub> (앞) = 138.1 N. ' +
@@ -6816,10 +7049,15 @@
     };
 
     function applyKnPreset(name, silent) {
+      const aliases = { kn_strike_energy: 'kn_strike', kn_pend_energy: 'kn_pendulum',
+        kn_sp64_energy: 'kn_sp64', kn_roll_energy: 'kn_roll', kn_roll_mom: 'kn_roll' };
+      name = aliases[name] || name;
       const p = KN_PRESETS[name];
       if (!p) return;
       stopPlayback();
       kn.preset = name;
+      const caseSelect = document.getElementById('kn_preset_select');
+      if (caseSelect) caseSelect.value = name;
       kn.shape = p.shape;
       kn.dims = knClone(KN_DIMS_DEFAULT);
       Object.assign(kn.dims[p.shape], p.dims || {});
@@ -6828,13 +7066,16 @@
       kn.gravity = !!p.gravity; kn.g = 9.81;
       kn.th0 = (p.th0Deg || 0) * DEG; kn.v0x = p.v0x || 0; kn.v0y = p.v0y || 0; kn.w0 = p.w0 || 0;
       kn.T = p.T || 5;
+      kn.guideA = p.guide ? p.guide[0] : 'L'; kn.guideB = p.guide ? p.guide[1] : 'G';
+      kn.cabL = p.cabL || 2; kn.floorStop = !!p.floor; kn.Ibar = p.Ibar || null;
       if (p.pin) { kn.pinKey = 'custom'; kn.pin = { x: p.pin[0], y: p.pin[1] }; }
-      else { kn.pinKey = p.pinKey || 'L'; knPinFromKey(); }
+      else kn.pinKey = p.pinKey || 'L';
+      knPinFromKey();
       kn.M = p.M || 0; kn.Mt1 = p.Mt ? p.Mt[0] : 0; kn.Mt2 = p.Mt ? p.Mt[1] : null;
       kn.els = []; kn.nextF = 1; kn.nextS = 1;
       (p.els || []).forEach(e => {
-        if (e.type === 'spring') kn.els.push(knMakeSpring({ x: e.p[0], y: e.p[1] }, { x: e.A[0], y: e.A[1] }, e.k, e.L0));
-        else kn.els.push(knMakeForce({ x: e.p[0], y: e.p[1] }, { x: e.F[0], y: e.F[1] }, e.frame || 'fixed', e.t ? e.t[0] : 0, e.t ? e.t[1] : null));
+        if (e.type === 'spring') kn.els.push(knMakeSpring({ x: e.p[0], y: e.p[1] }, { x: e.A[0], y: e.A[1] }, e.k, e.L0, e.mode || 'both'));
+        else kn.els.push(knMakeForce({ x: e.p[0], y: e.p[1] }, { x: e.F[0], y: e.F[1] }, e.frame || 'fixed', e.t ? e.t[0] : 0, e.t ? e.t[1] : null, e.pframe || 'body'));
       });
       kn.probes = []; kn.nextP = 1;
       kn.fbd.pt = p.fbdPt || 'G'; kn.fbd.custom = null; kn.fbd.cworld = null;
@@ -6871,9 +7112,11 @@
       const el = document.getElementById('kn_massinfo');
       if (!el) return;
       const P = knProps(), g = P.g;
-      let html = `<b>Ī</b> = ${fq(P.IG)} kg·m² <span class="text-blue-700">(${g.kTxt})</span> · 회전 반경 <b>k̄</b> = √(Ī/m) = ${fq(Math.sqrt(g.k2))} m`;
+      let html = `<b>Ī</b> = ${fq(P.IG)} kg·m² <span class="text-blue-700">(${kn.Ibar > 0 ? `직접 입력 · 모양으로 계산하면 ${fq(P.m * g.k2)}` : g.kTxt})</span> · 회전 반경 <b>k̄</b> = √(Ī/m) = ${fq(Math.sqrt(P.IG / P.m))} m`;
       if (kn.cons === 'pin') html += `<br><b>I<sub>O</sub></b> = Ī + m r̄² = ${fq(P.IO)} kg·m² (r̄ = OG = ${fq(P.rbar)} m)`;
       if (kn.cons === 'roll') html += `<br><b>I<sub>C</sub></b> = Ī + m r² = ${fq(P.IC)} kg·m² (접촉점 C에 대한 관성 모멘트)`;
+      if (kn.cons === 'cable') html += `<br><b>I<sub>C</sub></b> = Ī + m r² = ${fq(P.IC)} kg·m² (줄과의 접점 C에 대한 관성 모멘트)`;
+      if (kn.cons === 'guide') html += `<br><b>I<sub>C</sub></b> = Ī + m|r<sub>G/C</sub>|² — 순간중심 C = (x<sub>A</sub>, y<sub>B</sub>)가 움직이므로 순간마다 달라집니다 (① 탭의 식 참고)`;
       if (kn.cons === 'rail' && kn.shape === 'rect' && Math.abs(kn.th0) > 1e-9) html += '<br>바닥 반력을 두 모서리 N<sub>A</sub>, N<sub>B</sub>로 나누어 보려면 θ₀ = 0으로 두세요.';
       if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
     }
@@ -6892,23 +7135,40 @@
         trans: '병진: 회전이 막혀 있으므로 ω = 0, θ = θ₀ 로 유지됩니다.',
         rail: '바닥 위 병진: G의 높이와 θ가 고정되고 x 방향으로만 움직입니다. 바닥은 매끄럽습니다 (마찰 없음).',
         pin: '핀 O는 고정 좌표계의 원점에 고정됩니다. 처음 속도는 v̄₀ = ω₀ × r̄ 로 정해집니다.',
-        roll: '구름으로 출발: ω₀ = −v̄₀ₓ/r (반시계 +). 바닥은 y = 0 입니다.'
+        roll: '구름으로 출발: ω₀ = −v̄₀ₓ/r (반시계 +). 바닥은 y = 0 입니다.',
+        guide: '두 가이드: θ₀와 ω₀만 주면 G의 위치와 속도 v̄₀ = ω₀ J가 정해집니다. A가 수직 가이드에, 또는 B가 수평 가이드에 닿으면 계산을 멈춥니다.',
+        cable: '줄 위 구름: v̄₀ᵧ (위 +)를 주면 ω₀ = v̄₀ᵧ / r 입니다. 도르레가 고정점 O까지 올라가면 계산을 멈춥니다.'
       }[kn.cons];
       el.textContent = txt;
+    }
+
+    function knFillGuideSelects() {
+      const opts = knKeyPoints().map(([k, label, x, y]) => `<option value="${k}">${label} (${fq(x)}, ${fq(y)})</option>`).join('');
+      [['kn_guideA', kn.guideA], ['kn_guideB', kn.guideB]].forEach(([id, v]) => {
+        const sel = document.getElementById(id);
+        if (sel.dataset.h !== opts) { sel.innerHTML = opts; sel.dataset.h = opts; }
+        sel.value = v;
+      });
     }
 
     function syncKnInputs() {
       const $ = id => document.getElementById(id);
       $('kn_shape').value = kn.shape;
       ['rect', 'disk', 'ring', 'bar', 'lbar'].forEach(s => $(`kn_dims_${s}`).classList.toggle('sub-off', s !== kn.shape));
-      [...$('kn_cons').options].forEach(o => { if (o.value === 'roll') o.disabled = !knRound(); });
+      [...$('kn_cons').options].forEach(o => { if (o.value === 'roll' || o.value === 'cable') o.disabled = !knRound(); });
       $('kn_cons').value = kn.cons;
       knFillPinSelect();
+      knFillGuideSelects();
       $('kn_box_pin').classList.toggle('sub-off', kn.cons !== 'pin');
       $('kn_box_roll').classList.toggle('sub-off', kn.cons !== 'roll');
-      $('kn_f_v0x').classList.toggle('sub-off', kn.cons === 'pin');
-      $('kn_f_v0y').classList.toggle('sub-off', !(kn.cons === 'free' || kn.cons === 'trans'));
-      $('kn_f_w0').classList.toggle('sub-off', !(kn.cons === 'free' || kn.cons === 'pin'));
+      $('kn_box_guide').classList.toggle('sub-off', kn.cons !== 'guide');
+      $('kn_box_cable').classList.toggle('sub-off', kn.cons !== 'cable');
+      $('kn_f_v0x').classList.toggle('sub-off', kn.cons === 'pin' || kn.cons === 'guide' || kn.cons === 'cable');
+      $('kn_f_v0y').classList.toggle('sub-off', !(kn.cons === 'free' || kn.cons === 'trans' || kn.cons === 'cable'));
+      $('kn_f_w0').classList.toggle('sub-off', !(kn.cons === 'free' || kn.cons === 'pin' || kn.cons === 'guide'));
+      $('kn_floor').checked = kn.floorStop;
+      $('kn_Ibar_on').checked = kn.Ibar > 0;
+      $('kn_Ibar_box').classList.toggle('sub-off', !(kn.Ibar > 0));
       knFields.forEach(f => f.show());
       $('kn_grav').checked = kn.gravity;
       $('kn_follow').checked = kn.follow;
@@ -6929,11 +7189,14 @@
       if (e.type === 'spring') {
         return `<div class="kn-row" data-el="${e.id}">${head(KN_COL.S, '스프링 (고정점 A ↔ 작용점)')}<div class="kn-grid">
           ${inp('px', '작용점 x (m)')}${inp('py', '작용점 y (m)')}${inp('Ax', '고정점 A : X (m)')}${inp('Ay', '고정점 A : Y (m)')}
-          ${inp('k', '강성 k (N/m)')}${inp('L0', '자유 길이 L₀ (m)')}<p class="kn-span2 kn-info" data-info></p></div></div>`;
+          ${inp('k', '강성 k (N/m)')}${inp('L0', '자유 길이 L₀ (m)')}
+          <label class="block kn-span2"><span class="in-lbl">작용</span><select data-k="smode" class="in-sel"><option value="both">늘어나도 줄어도 (일반 스프링)</option><option value="comp">압축만 — 닿을 때만 미는 범퍼</option><option value="tens">인장만 — 줄처럼 느슨해짐</option></select></label>
+          <p class="kn-span2 kn-info" data-info></p></div></div>`;
       }
-      const body = e.frame === 'body';
+      const body = e.frame === 'body', pw = e.pframe === 'world';
       return `<div class="kn-row" data-el="${e.id}">${head(KN_COL.F, '일정한 힘')}<div class="kn-grid">
-        ${inp('px', '작용점 x (m)')}${inp('py', '작용점 y (m)')}
+        ${inp('px', pw ? '작용점 x (m, G 기준 고정 좌표)' : '작용점 x (m)')}${inp('py', pw ? '작용점 y (m, G 기준 고정 좌표)' : '작용점 y (m)')}
+        <label class="block kn-span2"><span class="in-lbl">작용점</span><select data-k="pframe" class="in-sel"><option value="body">물체 위의 점 (물체와 함께 돎)</option><option value="world">G 기준 고정 위치 (케이블이 도르레를 떠나는 접선점처럼 돌지 않음)</option></select></label>
         ${inp('Fx', body ? 'F<sub>x′</sub> (N, 물체 축)' : 'F<sub>x</sub> (N)')}${inp('Fy', body ? 'F<sub>y′</sub> (N, 물체 축)' : 'F<sub>y</sub> (N)')}
         ${inp('mag', '크기 |F| (N)')}${inp('ang', '방향각 (°)')}
         <label class="block kn-span2"><span class="in-lbl">방향</span><select data-k="frame" class="in-sel"><option value="fixed">공간에 고정 (방향 일정)</option><option value="body">물체와 함께 회전</option></select></label>
@@ -6946,9 +7209,11 @@
       box.innerHTML = kn.els.length ? kn.els.map(knRowHtml).join('')
         : '<p class="text-[11px] text-slate-400">작용 힘이 없습니다. 아래 버튼을 누르거나 캔버스에서 강체를 누른 채 끌어 추가하세요.</p>';
       kn.els.forEach(e => {
-        if (e.type !== 'force') return;
-        const sel = box.querySelector(`[data-el="${e.id}"] select[data-k="frame"]`);
-        if (sel) sel.value = e.frame;
+        const row = box.querySelector(`[data-el="${e.id}"]`);
+        if (!row) return;
+        const val = (k, v) => { const sel = row.querySelector(`select[data-k="${k}"]`); if (sel) sel.value = v; };
+        if (e.type === 'force') { val('frame', e.frame); val('pframe', e.pframe || 'body'); }
+        else val('smode', e.mode || 'both');
       });
       knSyncList(true);
     }
@@ -6997,7 +7262,7 @@
       st.D.loads.forEach(L => {
         if (L.kind !== 'spring') return;
         const info = document.querySelector(`#kn_list [data-el="${L.key}"] [data-info]`);
-        if (info) setText(info, `지금 길이 ${fq(L.ext.L)} m · 늘어남 δ = ${fq(L.ext.dl)} m · 힘 ${fq(Vec.len(L.F))} N`);
+        if (info) setText(info, `지금 길이 ${fq(L.ext.L)} m · 늘어남 δ = ${fq(L.ext.dl)} m · 힘 ${fq(Vec.len(L.F))} N${L.ext.idle ? (L.e.mode === 'comp' ? ' (닿지 않음)' : ' (느슨함)') : ''}`);
       });
     }
 
@@ -7011,6 +7276,9 @@
         case 'N': return `N ${knSmall(kn.cons === 'rail' ? '바닥 반력' : '수직항력')}`;
         case 'Ff': return `F ${knSmall('마찰력')}`;
         case 'C': return `C ${knSmall('구속 우력')}`;
+        case 'RA': return `R<sub>A</sub> ${knSmall('수평 가이드 반력')}`;
+        case 'RB': return `R<sub>B</sub> ${knSmall('수직 가이드 반력')}`;
+        case 'T': return `T ${knSmall('케이블 장력')}`;
         default: return L.key;
       }
     }
@@ -7022,14 +7290,17 @@
     }
     function knLoadKind(L, st) {
       const win = (t1, t2) => (t1 > 0 || t2 !== null ? ` · ${fq(t1)}–${t2 === null ? '끝' : fq(t2)} s` : '');
-      if (L.kind === 'force') return `일정한 힘 · ${L.e.frame === 'body' ? '물체와 함께 회전' : '방향 고정'}${win(L.e.t1, L.e.t2)}${L.on ? '' : ' (지금은 0)'}`;
-      if (L.kind === 'spring') return `스프링 k = ${fq(L.e.k)} N/m, 늘어남 δ = ${fq(L.ext.dl)} m`;
+      if (L.kind === 'force') return `일정한 힘 · ${L.e.frame === 'body' ? '물체와 함께 회전' : '방향 고정'}${L.e.pframe === 'world' ? ' · 작용점 G 기준 고정 (접선점)' : ''}${win(L.e.t1, L.e.t2)}${L.on ? '' : ' (지금은 0)'}`;
+      if (L.kind === 'spring') return `스프링 k = ${fq(L.e.k)} N/m, 늘어남 δ = ${fq(L.ext.dl)} m${L.e.mode === 'comp' ? ' · 압축만' + (L.ext.idle ? ' (닿지 않음)' : '') : L.e.mode === 'tens' ? ' · 인장만' + (L.ext.idle ? ' (느슨함)' : '') : ''}`;
       if (L.kind === 'couple') return `우력 (반시계 +)${win(kn.Mt1, kn.Mt2)}${L.on ? '' : ' (지금은 0)'}`;
       if (L.kind === 'gravity') return '중력 (G에 작용)';
       if (L.key === 'R') return '핀 반력 = mā − ΣF (외력)';
       if (L.key === 'N') return kn.cons === 'rail' ? '바닥 반력의 합 (ā_y = 0)' : '수직항력 (ā_y = 0)';
       if (L.key === 'Ff') return st.mode === 0 ? '정지 마찰 (구름 조건으로 결정)' : '운동 마찰 μk N (미끄럼)';
       if (L.key === 'C') return '회전을 막는 우력 (ΣM_G = 0)';
+      if (L.key === 'RA') return '매끄러운 수평 가이드가 A를 받치는 힘 (수직)';
+      if (L.key === 'RB') return '매끄러운 수직 가이드가 B를 받치는 힘 (수평)';
+      if (L.key === 'T') return `고정된 왼쪽 줄의 장력 (접점 C, 위쪽)${Math.abs(L.F.x) > 1e-9 ? ` · 수평 구속력 ${fq(L.F.x)} N 포함` : ''}`;
       return '';
     }
     const knVisibleLoads = st => st.D.loads.filter(L => L.kind !== 'couple' || kn.M !== 0).concat(st.D.reac);
@@ -7054,6 +7325,11 @@
         if (st.D.N < 0) out.push('<b>N &lt; 0</b> — 바닥이 물체를 끌어당겨야 합니다. 실제로는 바닥에서 들립니다.');
         else if (f && (f.NA < 0 || f.NB < 0)) out.push(`<b>${f.NA < 0 ? 'N<sub>A</sub>' : 'N<sub>B</sub>'} &lt; 0</b> — 한쪽 모서리가 바닥을 당겨야 회전하지 않습니다. 실제 상자라면 넘어집니다 (전도).`);
       }
+      if (kn.cons === 'cable') {
+        if (st.D.T < -1e-9) out.push(`<b>T &lt; 0</b> — 줄이 도르레를 밀어야 합니다. 실제로는 줄이 느슨해집니다.`);
+        if (Math.abs(st.D.H) > 1e-9) out.push(`<b>수평 하중 ΣF<sub>x</sub> = ${fq(-st.D.H)} N</b> — 줄은 수평으로 받칠 수 없지만, 여기서는 중심이 수직선 위에 있도록 수평 구속력 ${fq(st.D.H)} N을 T에 포함했습니다.`);
+      }
+      if (st.tr.stop && st.t >= kn.Tend - 1e-9) out.push(`<b>${st.tr.stop}</b> — 계산은 t = ${fq(kn.Tend)} s까지입니다.`);
       return out.join('<br>');
     }
 
@@ -7071,6 +7347,8 @@
       kn.probes.forEach(p => rows.push([p.id, `관찰점 ${p.id}`, p.color, true]));
       if (kn.cons === 'pin') rows.push(['O', '핀 O (고정)', '#94a3b8']);
       if (kn.cons === 'roll') rows.push(['C', '접촉점 C (원판 위의 점)', '#94a3b8']);
+      if (kn.cons === 'cable') rows.push(['C', '줄과의 접점 C (원판 위의 점)', '#94a3b8']);
+      if (kn.cons === 'guide') rows.push(['A', 'A (수평 가이드 위)', '#94a3b8'], ['B', 'B (수직 가이드 위)', '#94a3b8']);
       tp.innerHTML = rows.map(([k, nm, c, del]) => `<tr><td class="nm"><span class="dot" style="background:${c}"></span>${nm}${del ? ` <button type="button" class="kn-del-btn" data-kn-pdel="${k}">삭제</button>` : ''}</td><td data-c="p_${k}p"></td><td data-c="p_${k}v"></td><td data-c="p_${k}vm"></td><td data-c="p_${k}a"></td><td data-c="p_${k}am"></td></tr>`).join('');
       kfCells = {};
       [tf, tp].forEach(tb => tb.querySelectorAll('[data-c]').forEach(td => { kfCells[td.dataset.c] = td; }));
@@ -7089,6 +7367,8 @@
         let extra = `<span><b>|v̄|</b> = ${fq(Math.hypot(s[3], s[4]))} m/s</span><span><b>|ā|</b> = ${fq(Math.hypot(D.ax, D.ay))} m/s²</span><span><b>m</b> = ${fq(P.m)} kg</span><span><b>Ī</b> = ${fq(P.IG)} kg·m²</span>`;
         if (kn.cons === 'pin') extra += `<span><b>I<sub>O</sub></b> = ${fq(P.IO)} kg·m²</span>`;
         if (kn.cons === 'roll') extra += `<span><b>상태</b> ${st.mode === 0 ? '구름 (미끄럼 없음)' : '미끄럼'}</span>`;
+        if (kn.cons === 'guide') extra += `<span><b>I<sub>C</sub></b> = ${fq(D.IC)} kg·m²</span>`;
+        if (kn.cons === 'cable') extra += `<span><b>I<sub>C</sub></b> = ${fq(P.IC)} kg·m²</span><span><b>T</b> = ${fq(D.T)} N</span>`;
         knSetHtml('kf_summary', knSumMarkup(st, extra));
         const warn = knWarnings(st), wb = document.getElementById('kf_warn');
         wb.classList.toggle('hidden', !warn);
@@ -7111,6 +7391,8 @@
         knTracked(st).forEach(q => row(q.probe ? q.id : `${q.id}@`, q.pos, q.v, q.a));
         if (kn.cons === 'pin') row('O', ZERO, ZERO, ZERO);
         if (kn.cons === 'roll') { const qc = knPointKin(st, Vec.rot({ x: 0, y: -P.r }, -s[2])); row('C', qc.pos, qc.v, qc.a); }
+        if (kn.cons === 'cable') { const qc = knPointKin(st, Vec.rot({ x: -P.r, y: 0 }, -s[2])); row('C', qc.pos, qc.v, qc.a); }
+        if (kn.cons === 'guide') [['A', kn.gA], ['B', kn.gB]].forEach(([k, pb]) => { const q = knPointKin(st, pb); row(k, q.pos, q.v, q.a); });
       }
       if (panelVisible('kfeq')) {
         const now = performance.now();
@@ -7189,6 +7471,23 @@
             \\bar a_x &= \\frac{\\sum F_x + F}{m} = ${tq(D.ax)}${TX.ua},\\qquad \\alpha = \\frac{\\sum M_G + rF}{\\bar I} = ${tq(al)}${TX.ra}`;
         }
         secs.push(['② 운동 방정식 — 구름 (먼저 미끄럼 없음을 가정하고 마찰력을 확인)', tex + '\\end{aligned}']);
+      } else if (kn.cons === 'guide') {
+        const q = knGuideKin(s[2]), rGC = { x: -q.rA.x, y: -q.rB.y };
+        secs.push(['② 운동 방정식 — 두 가이드 (R_A, R_B가 지나는 순간중심 C에 대한 모멘트)', `\\begin{aligned}
+          &\\text{구속: } y_A = 0,\\ x_B = 0\\ \\Rightarrow\\ \\bar{\\mathbf a} = \\alpha\\mathbf J + \\omega^2\\mathbf K,\\quad \\mathbf J = ${texCol(q.J)},\\ \\mathbf K = ${texCol(q.K)}\\,\\text{m}\\\\
+          \\mathbf r_{G/C} &= ${texCol(rGC)}\\,\\text{m},\\qquad I_C = \\bar I + m|\\mathbf r_{G/C}|^2 = ${tq(IG)} + ${tq(m)}(${tq(Vec.len(rGC))})^2 = ${tq(D.IC)}${TX.kgm2}\\\\
+          \\textstyle\\sum M_C &= \\textstyle\\sum M_G + \\mathbf r_{G/C}\\times\\sum\\mathbf F = ${tq(D.MC)}${TX.Nm} = \\bar I\\alpha + \\mathbf r_{G/C}\\times m\\bar{\\mathbf a}\\\\
+          \\alpha &= \\frac{\\sum M_C - m\\omega^2\\,(\\mathbf r_{G/C}\\times\\mathbf K)}{I_C} = \\frac{${tq(D.MC)} - (${tq(D.MW)})}{${tq(D.IC)}} = ${tq(al)}${TX.ra},\\qquad \\bar{\\mathbf a} = ${texCol(aG)}${TX.ua}\\\\
+          R_A &= m\\bar a_y - \\textstyle\\sum F_y = ${tq(D.RA)}${TX.N},\\qquad R_B = m\\bar a_x - \\textstyle\\sum F_x = ${tq(D.RB)}${TX.N}
+        \\end{aligned}`]);
+      } else if (kn.cons === 'cable') {
+        const r = P.r;
+        secs.push(['② 운동 방정식 — 고정 줄 위 구름 (접점 C에 대한 모멘트: 장력 T가 빠짐)', `\\begin{aligned}
+          &\\text{미끄럼 없음: } \\bar v = r\\omega,\\ \\bar a = r\\alpha\\ (\\text{위 }+),\\qquad I_C = \\bar I + mr^2 = ${tq(IG)} + ${tq(m)}(${tq(r)})^2 = ${tq(P.IC)}${TX.kgm2}\\\\
+          \\textstyle\\sum M_C &= \\textstyle\\sum M_G + r\\sum F_y = ${tq(D.SMG)} + ${tq(r)}(${tq(D.SFy)}) = ${tq(D.MC)}${TX.Nm} = I_C\\alpha\\\\
+          \\alpha &= \\frac{${tq(D.MC)}}{${tq(P.IC)}} = ${tq(al)}${TX.ra},\\qquad \\bar a = r\\alpha = ${tq(D.ay)}${TX.ua}\\\\
+          T &= m\\bar a - \\textstyle\\sum F_y = (${tq(m)})(${tq(D.ay)}) - (${tq(D.SFy)}) = ${tq(D.T)}${TX.N}
+        \\end{aligned}`]);
       }
       const q = knTracked(st).find(x => x.id === kn.eqPt);
       if (q) {
@@ -7244,6 +7543,9 @@
         else if (r.key === 'N') out.push({ ...base, key: 'N', name: 'N', tex: 'N', dir: UP, push: kn.cons === 'roll' });
         else if (r.key === 'Ff') out.push({ ...base, key: 'Ff', name: 'F_f', tex: 'F_f', dir: { x: 1, y: 0 } });
         else if (r.key === 'C') out.push({ ...base, key: 'C', name: 'C', tex: 'C' });
+        else if (r.key === 'RA') out.push({ ...base, key: 'RA', name: 'R_A', tex: 'R_A', dir: UP });
+        else if (r.key === 'RB') out.push({ ...base, key: 'RB', name: 'R_B', tex: 'R_B', dir: { x: 1, y: 0 } });
+        else if (r.key === 'T') out.push({ ...base, key: 'T', name: 'T', tex: 'T', dir: Math.abs(r.F.x) < 1e-9 ? UP : null });
       });
       return out;
     }
@@ -7260,12 +7562,20 @@
       const out = [{ key: 'G', name: 'G', tex: 'G', label: '질량중심', p: ZERO }];
       if (kn.cons === 'pin') out.push({ key: 'O', name: 'O', tex: 'O', label: '핀', p: { x: kn.pin.x, y: kn.pin.y } });
       if (kn.cons === 'roll') out.push({ key: 'C', name: 'C', tex: 'C', label: '접촉점', p: Vec.rot({ x: 0, y: -P.r }, -th) });
+      if (kn.cons === 'cable') {
+        out.push({ key: 'C', name: 'C', tex: 'C', label: '줄과의 접점', p: Vec.rot({ x: -P.r, y: 0 }, -th) });
+        out.push({ key: 'O', name: 'O', tex: 'O', label: '줄의 고정점', p: Vec.rot({ x: -s[0], y: -s[1] }, -th) });
+      }
+      if (kn.cons === 'guide') {
+        out.push({ key: 'A', name: 'A', tex: 'A', label: '수평 가이드 위', p: kn.gA }, { key: 'B', name: 'B', tex: 'B', label: '수직 가이드 위', p: kn.gB });
+        out.push({ key: 'IC', name: 'C', tex: 'C', label: '순간중심 (R_A, R_B의 교점)', p: Vec.rot(Vec.sub(D.Cpt, { x: s[0], y: s[1] }), -th) });
+      }
       const feet = knFeet(st);
       if (feet) out.push({ key: 'A', name: 'A', tex: 'A', label: '왼쪽 모서리', p: feet.A }, { key: 'B', name: 'B', tex: 'B', label: '오른쪽 모서리', p: feet.B });
-      kn.els.forEach(e => out.push({ key: `el:${e.id}`, name: e.id, tex: `\\text{${e.id}}`, label: '작용점', p: e.p }));
+      kn.els.forEach(e => out.push({ key: `el:${e.id}`, name: e.id, tex: `\\text{${e.id}}`, label: '작용점', p: knElP(e, th) }));
       kn.probes.forEach(pr => out.push({ key: `pr:${pr.id}`, name: pr.id, tex: `\\text{${pr.id}}`, label: '관찰점', p: pr.p }));
       const far = 50 * P.R;
-      if (kn.cons === 'free' || kn.cons === 'roll') {   // with a pin both points are O; in translation they do not exist
+      if (kn.cons === 'free' || kn.cons === 'roll' || kn.cons === 'guide' || kn.cons === 'cable') {   // with a pin both points are O; in translation they do not exist
         const det = w * w * w * w + al * al;
         let z = null;
         if (det > 1e-12) {
@@ -7334,6 +7644,30 @@
       const missing = !sel;
       if (!sel) sel = pts[0];
       return { loads, pts, sel, missing, A: knMomentAbout(st, sel, loads) };
+    }
+
+    function syncKnAnalysisNav(st) {
+      const F = kfFbdAnalysis(st), q = F.sel, A = F.A;
+      document.querySelectorAll('.kn-analysis-nav').forEach(nav => {
+        nav.querySelectorAll('[data-kn-analysis]').forEach(b =>
+          b.setAttribute('aria-selected', String(b.dataset.knAnalysis === state.mode)));
+        const sel = nav.querySelector('.kn-analysis-point');
+        const sig = F.pts.map(p => p.key + ':' + !!p.p).join('|');
+        if (sel.dataset.sig !== sig) {
+          sel.dataset.sig = sig;
+          sel.innerHTML = F.pts.map(p => `<option value="${p.key}" ${p.p ? '' : 'disabled'}>${p.name} · ${p.label}</option>`).join('');
+        }
+        sel.value = q.key;
+      });
+      const vP = knPointKin(st, q.p).v, vG = { x: st.s[3], y: st.s[4] };
+      const w = st.s[5], power = Vec.dot(A.SF, vP) + A.SMP * w;
+      if (state.mode === 'kw') {
+        knSetHtml('kw_point_insight', `<b>P = ${q.name} (${q.label})</b> · ΣM<sub>P</sub> = ${fq(A.SMP)} N·m · 그 점의 순간 속도 v<sub>P</sub> = ${fxy(vP)} m/s<br>순간 일률 ΣF·v<sub>P</sub> + ΣM<sub>P</sub>ω = <b>${fq(power)} W</b> = dT/dt. 일과 에너지의 합계는 기준점을 바꾸어도 같습니다.`);
+      } else if (state.mode === 'ki') {
+        const G = { x: st.P.m * vG.x, y: st.P.m * vG.y };
+        const HP = st.P.IG * w + Vec.cross(A.rho, G);
+        knSetHtml('ki_point_insight', `<b>P = ${q.name} (${q.label})</b> · 현재 H<sub>P</sub> = Īω + r<sub>G/P</sub>×m v̄ = <b>${fq(HP)} kg·m²/s</b> · ΣM<sub>P</sub> = ${fq(A.SMP)} N·m.<br>아래 각충격량 표는 G와 고정 원점 O 기준입니다. 움직이는 P에 대해서는 기준점의 이동 보정이 필요합니다.`);
+      }
     }
 
     /* Drawing: the two diagrams borrow the main-canvas helpers (arrows, curls, label layout) by pointing ctx
@@ -7445,7 +7779,12 @@
         drawJoint(Op, '#e2e8f0', 4);
         if (sel !== 'O') queueLabel('O', '#cbd5e1', Op.px, Op.py, Math.PI * 0.75, 0, NAME_FONT);
       }
-      if (kn.cons === 'roll' && st.D.Cpt && sel !== 'C') { const c = worldToPixel(st.D.Cpt.x, st.D.Cpt.y); queueLabel('C', '#e2e8f0', c.px, c.py, Math.PI * 0.75, 0, NAME_FONT); }
+      if ((kn.cons === 'roll' || kn.cons === 'cable') && st.D.Cpt && sel !== 'C') { const c = worldToPixel(st.D.Cpt.x, st.D.Cpt.y); queueLabel('C', '#e2e8f0', c.px, c.py, Math.PI * 0.75, 0, NAME_FONT); }
+      if (kn.cons === 'guide') [['A', kn.gA, Math.PI * 0.75], ['B', kn.gB, -Math.PI * 0.25]].forEach(([nm, pb, dir]) => {
+        if (sel === nm) return;
+        const q = knPointKin(st, pb).pos, c = worldToPixel(q.x, q.y);
+        queueLabel(nm, '#e2e8f0', c.px, c.py, dir, 0, NAME_FONT);
+      });
       const feet = knFeet(st);
       if (feet) [['A', feet.A, Math.PI * 0.75], ['B', feet.B, Math.PI * 0.25]].forEach(([nm, pb, dir]) => {
         if (sel === nm) return;
@@ -7726,7 +8065,9 @@
       if (kn.cons === 'pin' && q.key !== 'O') tip = '핀 O에 대해 모멘트를 잡으면 핀 반력 R<sub>O</sub>가 빠지고 a<sub>O</sub> = 0 이므로 ΣM<sub>O</sub> = I<sub>O</sub>α 하나로 α를 바로 구합니다.';
       else if (kn.cons === 'roll' && q.key !== 'C') tip = '접촉점 C에 대해 잡으면 N과 마찰력 F<sub>f</sub>가 함께 빠집니다. 미끄러지지 않고 구르면 ΣM<sub>C</sub> = I<sub>C</sub>α 입니다.';
       else if (kn.cons === 'rail' && knFeet(st) && q.key !== 'A' && q.key !== 'B') tip = '모서리 A (또는 B)에 대해 잡으면 N<sub>A</sub> (N<sub>B</sub>)가 빠져 다른 쪽 반력을 바로 구할 수 있습니다 (병진: ΣM<sub>A</sub> = m ā d).';
-      else if (kn.cons === 'free' && q.key !== 'G') tip = '반력이 없는 자유 운동에서는 G에 대한 ΣM<sub>G</sub> = Īα가 가장 간단합니다. 가속도 0인 점 Z에 대해서도 ΣM<sub>Z</sub> = I<sub>Z</sub>α 가 성립합니다.';
+      else if (kn.cons === 'guide' && q.key !== 'IC') tip = '순간중심 C (R<sub>A</sub>, R<sub>B</sub>의 작용선이 만나는 점)에 대해 잡으면 두 가이드 반력이 함께 빠집니다. 다만 C는 속도만 0이고 가속도는 0이 아니므로 ΣM<sub>C</sub> = Īα + ρ̄ × mā (= I<sub>C</sub>α + ρ̄ × m a<sub>C</sub>)로 써야 합니다.';
+      else if (kn.cons === 'cable' && q.key !== 'C' && q.key !== 'O') tip = '줄과의 접점 C에 대해 잡으면 장력 T가 빠지고, 미끄러지지 않고 구르므로 a<sub>C</sub> ∥ ρ̄ → ΣM<sub>C</sub> = I<sub>C</sub>α 입니다. 줄의 고정점 O에 대해 잡아도 T가 빠집니다 (O는 고정점: ΣM<sub>O</sub> = Īα + ρ̄ × mā = dH<sub>O</sub>/dt).';
+      else if (kn.cons === 'free' && q.key !== 'G') tip ='반력이 없는 자유 운동에서는 G에 대한 ΣM<sub>G</sub> = Īα가 가장 간단합니다. 가속도 0인 점 Z에 대해서도 ΣM<sub>Z</sub> = I<sub>Z</sub>α 가 성립합니다.';
       if (q.key === 'custom' && kn.fbd.cframe === 'world') lines.push(`P는 평면 위에 고정된 점 (${fq(A.Pw.x)}, ${fq(A.Pw.y)}) m 입니다. 모멘트 식은 순간마다 성립하므로, 이 순간 P와 겹친 강체 위의 점을 P로 보고 그 점의 가속도를 a${sub}로 씁니다.`);
       if (tip) lines.push(`<b>팁</b>: ${tip}`);
       knSetHtml('kf_mom_note', lines.join('<br>'));
@@ -7871,14 +8212,17 @@
     // ② Work · energy
     let kwSig = '', kwCells = {}, kwEqLast = 0;
     function knWorkNote(L, st) {
+      if (L.kind === 'force' && L.e.pframe === 'world') return '∫F·v dt (v = 접선점에 있는 물체 점의 속도 — 줄 끝의 이동)';
       if (L.kind === 'force') return L.e.frame === 'fixed' ? '∫F·v_P dt = F·Δr_P (방향·크기 일정)' : '∫F·v_P dt (방향이 물체와 함께 회전)';
-      if (L.kind === 'spring') return '보존력: U = −ΔV_e = −½k(δ² − δ₀²)';
+      if (L.kind === 'spring') return L.e.mode && L.e.mode !== 'both' ? '보존력: U = −ΔV_e (닿아 있는 동안만 ½kδ²)' : '보존력: U = −ΔV_e = −½k(δ² − δ₀²)';
       if (L.kind === 'couple') return 'U = ∫M dθ = M Δθ';
       if (L.kind === 'gravity') return '보존력: U = −mg Δȳ = −ΔV_g';
       if (L.key === 'R') return '작용점 O가 움직이지 않음 → 0';
       if (L.key === 'N') return '변위에 수직 → 0';
       if (L.key === 'Ff') return st.mode === 0 ? '구름: 접촉점 속도 0 → 일률 0' : '미끄럼: 음의 일 (에너지 손실)';
       if (L.key === 'C') return 'ω = 0 → 0';
+      if (L.key === 'RA' || L.key === 'RB') return '매끄러운 가이드: 접점의 이동에 수직 → 0';
+      if (L.key === 'T') return '접점 C의 속도 0 (줄이 미끄러지지 않음) → 0';
       return '';
     }
     function buildKwTable(st) {
@@ -7909,6 +8253,15 @@
       if (sig !== kwSig) { kwSig = sig; buildKwTable(st); }
       const E = knEnergy(st);
       if (panelVisible('kwres')) {
+        knSetHtml('kw_energy_parts', `
+          <div class="energy-part"><span class="symbol">T = T<sub>병진</sub> + T<sub>회전</sub></span>
+            <span class="formula">½m|v̄|² + ½Īω²</span>
+            <span class="value">${fq(E.T)} J</span>
+            <span class="explain">병진 ${fq(E.Ttr)} J + 회전 ${fq(E.Trot)} J</span></div>
+          <div class="energy-part potential"><span class="symbol">V = V<sub>g</sub> + V<sub>e</sub></span>
+            <span class="formula">mg(ȳ − ȳ₀) + Σ½kδ²</span>
+            <span class="value">${fq(E.dVg + E.Ve)} J</span>
+            <span class="explain">중력 ${fq(E.dVg)} J + 스프링 ${fq(E.Ve)} J · 중력 기준 높이는 t = 0</span></div>`);
         let extra = `<span><b>T</b> = ${fq(E.T)} J</span><span><b>T<sub>병진</sub></b> = ½mv̄² = ${fq(E.Ttr)} J</span><span><b>T<sub>회전</sub></b> = ½Īω² = ${fq(E.Trot)} J</span>`;
         if (kn.gravity) extra += `<span><b>ΔV<sub>g</sub></b> = ${fq(E.dVg)} J</span>`;
         if (kn.els.some(e => e.type === 'spring')) extra += `<span><b>V<sub>e</sub></b> = ${fq(E.Ve)} J</span>`;
@@ -7941,14 +8294,15 @@
       const secs = [];
       let tT = `T = \\tfrac12 m\\bar v^2 + \\tfrac12\\bar I\\omega^2 = \\tfrac12(${tq(m)})(${tq(Vec.len(vG))})^2 + \\tfrac12(${tq(P.IG)})(${tq(w)})^2 = ${tq(E.Ttr)} + ${tq(E.Trot)} = ${tq(E.T)}${TX.J}`;
       if (kn.cons === 'pin') tT += `\\\\ (\\text{고정축})\\ \\ T = \\tfrac12 I_O\\omega^2 = \\tfrac12(${tq(P.IO)})(${tq(w)})^2 = ${tq(0.5 * P.IO * w * w)}${TX.J}`;
-      if (kn.cons === 'roll' && st.mode === 0) tT += `\\\\ (\\text{구름})\\ \\ T = \\tfrac12 I_C\\omega^2 = \\tfrac12(${tq(P.IC)})(${tq(w)})^2 = ${tq(0.5 * P.IC * w * w)}${TX.J}`;
+      if ((kn.cons === 'roll' && st.mode === 0) || kn.cons === 'cable') tT += `\\\\ (\\text{구름})\\ \\ T = \\tfrac12 I_C\\omega^2 = \\tfrac12(${tq(P.IC)})(${tq(w)})^2 = ${tq(0.5 * P.IC * w * w)}${TX.J}`;
+      if (kn.cons === 'guide') tT += `\\\\ (\\text{순간중심 C})\\ \\ T = \\tfrac12 I_C\\omega^2 = \\tfrac12(${tq(st.D.IC)})(${tq(w)})^2 = ${tq(0.5 * st.D.IC * w * w)}${TX.J}`;
       secs.push(['① 운동에너지 (현재 순간)', `\\begin{gathered}${tT}\\end{gathered}`]);
       const lines = [];
       knVisibleLoads(st).forEach(L => {
         const acc = knAcc(st, L.key);
         if (!acc) return;
-        const nm = L.key === 'Ff' ? 'F' : L.key === 'R' ? 'R_O' : L.key;
-        if (L.kind === 'force' && L.e.frame === 'fixed') {
+        const nm = L.key === 'Ff' ? 'F' : L.key === 'R' ? 'R_O' : L.key === 'RA' ? 'R_A' : L.key === 'RB' ? 'R_B' : L.key;
+        if (L.kind === 'force' && L.e.frame === 'fixed' && L.e.pframe !== 'world') {
           const ta = Math.min(L.e.t1, st.t), tb = Math.min(L.e.t2 === null ? st.t : L.e.t2, st.t);
           const pa = knPointKin(knAt(ta, st.tr), L.e.p).pos, pb = knPointKin(knAt(tb, st.tr), L.e.p).pos;
           const dr = Vec.sub(pb, pa);
@@ -7957,8 +8311,8 @@
           lines.push(`U_{${nm}} &= \\int\\mathbf F\\cdot\\mathbf v_P\\,dt = ${tq(acc.U)}${TX.J}`);
         } else if (L.kind === 'spring') {
           const L0 = knLoads(0, st.tr.S[0], P).find(x => x.key === L.key);
-          const d0 = L0 && L0.ext ? L0.ext.dl : 0;
-          lines.push(`U_{${nm}} &= -\\tfrac12 k(\\delta^2 - \\delta_0^2) = -\\tfrac12(${tq(L.e.k)})\\big((${tq(L.ext.dl)})^2 - (${tq(d0)})^2\\big) = ${tq(-0.5 * L.e.k * (L.ext.dl * L.ext.dl - d0 * d0))}${TX.J}`);
+          const d0 = L0 && L0.ext && !L0.ext.idle ? L0.ext.dl : 0, d1 = L.ext.idle ? 0 : L.ext.dl;   // a one-sided spring that does not act stores nothing
+          lines.push(`U_{${nm}} &= -\\tfrac12 k(\\delta^2 - \\delta_0^2) = -\\tfrac12(${tq(L.e.k)})\\big((${tq(d1)})^2 - (${tq(d0)})^2\\big) = ${tq(-0.5 * L.e.k * (d1 * d1 - d0 * d0))}${TX.J}${L.e.mode === 'comp' ? '\\quad(\\text{닿아 있는 동안의 }\\delta)' : L.e.mode === 'tens' ? '\\quad(\\text{팽팽한 동안의 }\\delta)' : ''}`);
         } else if (L.kind === 'couple') {
           lines.push(`U_M &= \\int M\\,d\\theta = ${tq(acc.U)}${TX.J}`);
         } else if (L.kind === 'gravity') {
@@ -8029,6 +8383,7 @@
       const secs = [];
       let tH = `H_G = \\bar I\\omega = (${tq(P.IG)})(${tq(w)}) = ${tq(M1.HG)}\\ \\text{kg}\\cdot\\text{m}^2\\text{/s}\\\\ H_O = \\bar I\\omega + \\bar{\\mathbf r}\\times m\\bar{\\mathbf v} = ${tq(M1.HG)} + (${tq(M1.HO - M1.HG)}) = ${tq(M1.HO)}\\ \\text{kg}\\cdot\\text{m}^2\\text{/s}`;
       if (kn.cons === 'pin') tH += `\\\\ (\\text{고정축})\\ \\ H_O = I_O\\omega = (${tq(P.IO)})(${tq(w)}) = ${tq(P.IO * w)}`;
+      if (kn.cons === 'cable') tH += `\\\\ (\\text{줄의 고정점 O, } \\bar v = r\\omega)\\ \\ H_O = (\\bar I + mr^2)\\,\\omega = (${tq(P.IC)})(${tq(w)}) = ${tq(P.IC * w)}`;
       secs.push(['① 운동량 (현재 순간)', `\\begin{gathered}\\mathbf G = m\\bar{\\mathbf v} = ${tq(m)}\\,${texCol(vG)} = ${texCol(M1.G)}\\ \\text{kg}\\cdot\\text{m/s},\\qquad \\bar{\\mathbf r} = ${texCol(rG)}\\,\\text{m}\\\\[2pt] ${tH}\\end{gathered}`]);
       secs.push(['② 선충격량-운동량 식', `\\mathbf G_0 + \\textstyle\\sum\\int_0^t\\mathbf F\\,dt = \\mathbf G:\\quad ${texCol(M0.G)} + ${texCol(I.J)} = ${texCol(Vec.add(M0.G, I.J))}\\ \\approx\\ ${texCol(M1.G)}`]);
       secs.push(['③ 각충격량-운동량 식 (G 및 고정점 O)', `\\begin{aligned}
@@ -8049,6 +8404,7 @@
 
     function updateKnPanels(st) {
       knUpdateLoadsCard(st);
+      syncKnAnalysisNav(st);
       if (state.mode === 'kf') updateKfPanels(st);
       else if (state.mode === 'kw') updateKwPanels(st);
       else if (state.mode === 'ki') updateKiPanels(st);
@@ -8299,6 +8655,8 @@
         D('kn_rect_b', 'rect', 'b', pos), D('kn_rect_h', 'rect', 'h', pos), D('kn_disk_r', 'disk', 'r', pos), D('kn_ring_r', 'ring', 'r', pos),
         D('kn_bar_L', 'bar', 'L', pos), D('kn_lbar_L1', 'lbar', 'L1', lbarOk('L1')), D('kn_lbar_L2', 'lbar', 'L2', lbarOk('L2')), D('kn_lbar_w', 'lbar', 'w', lbarOk('w')),
         bindField({ id: 'kn_m', get: () => kn.m, set: v => { kn.m = v; }, ok: pos, apply: () => knChanged(false) }, err),
+        bindField({ id: 'kn_Ibar', get: () => (kn.Ibar > 0 ? kn.Ibar : knProps().IG), set: v => { kn.Ibar = v; }, ok: pos, apply: () => knChanged(false, true) }, err),
+        bindField({ id: 'kn_cabL', get: () => kn.cabL, set: v => { kn.cabL = v; }, ok: v => (v >= 0 ? '' : '0 이상의 값을 입력하세요.'), apply: () => knChanged(true) }, err),
         bindField({ id: 'kn_pin_x', get: () => kn.pin.x, set: v => { kn.pin.x = v; }, apply: () => { kn.pinKey = 'custom'; knFillPinSelect(); knChanged(true); } }, err),
         bindField({ id: 'kn_pin_y', get: () => kn.pin.y, set: v => { kn.pin.y = v; }, apply: () => { kn.pinKey = 'custom'; knFillPinSelect(); knChanged(true); } }, err),
         bindField({ id: 'kn_mus', get: () => kn.mus, set: v => { kn.mus = v; }, ok: v => (v >= 0 ? '' : '0 이상의 값을 입력하세요.'), apply: () => knChanged(false) }, err),
@@ -8332,17 +8690,18 @@
 
       document.getElementById('kn_shape').addEventListener('change', e => {
         kn.shape = e.target.value;
-        if (kn.cons === 'roll' && !knRound()) kn.cons = 'free';
+        if ((kn.cons === 'roll' || kn.cons === 'cable') && !knRound()) kn.cons = 'free';
         knPinFromKey();
         syncKnInputs();
         knChanged(true, true);
       });
       document.getElementById('kn_cons').addEventListener('change', e => {
         const v = e.target.value;
-        if (v === 'roll' && !knRound()) { e.target.value = kn.cons; showFieldError(err, '구름은 원판·링에서만 고를 수 있습니다.'); return; }
+        if ((v === 'roll' || v === 'cable') && !knRound()) { e.target.value = kn.cons; showFieldError(err, '구름 · 줄 위 구름은 원판·링에서만 고를 수 있습니다.'); return; }
         showFieldError(err, '');
         kn.cons = v;
-        if (v === 'pin') kn.follow = false;
+        if (v === 'pin' || v === 'guide') kn.follow = false;
+        if (v === 'cable') kn.follow = true;
         if (isKn()) state.follow = kn.follow;
         syncKnInputs();
         knChanged(true, true);
@@ -8352,6 +8711,17 @@
         knPinFromKey();
         knFields.forEach(f => f.show());
         knChanged(true);
+      });
+      [['kn_guideA', 'guideA'], ['kn_guideB', 'guideB']].forEach(([id, key]) => document.getElementById(id).addEventListener('change', e => {
+        kn[key] = e.target.value;
+        knPinFromKey();
+        knChanged(true, true);
+      }));
+      document.getElementById('kn_floor').addEventListener('change', e => { kn.floorStop = e.target.checked; knChanged(true); });
+      document.getElementById('kn_Ibar_on').addEventListener('change', e => {
+        kn.Ibar = e.target.checked ? knProps().IG : null;
+        syncKnInputs();
+        knChanged(false, true);
       });
       document.getElementById('kn_grav').addEventListener('change', e => { kn.gravity = e.target.checked; knChanged(false, true); });
 
@@ -8393,10 +8763,19 @@
         knChanged(false);
       });
       list.addEventListener('change', ev => {
-        const sel = ev.target.closest('select[data-k="frame"]');
+        const sel = ev.target.closest('select[data-k]');
         if (sel) {
           const e = knEl(sel.closest('[data-el]').dataset.el);
-          if (e) { e.frame = sel.value; knBuildList(); knChanged(false); }
+          if (!e) return;
+          const k = sel.dataset.k;
+          if (k === 'frame') e.frame = sel.value;
+          else if (k === 'smode') e.mode = sel.value;
+          else if (k === 'pframe' && sel.value !== (e.pframe || 'body')) {
+            // keep the point where it is now: re-express it in the other frame at the current angle
+            const th = kn.cur ? kn.cur.s[2] : 0, q = sel.value === 'world' ? Vec.rot(e.p, th) : Vec.rot(e.p, -th);
+            e.pframe = sel.value; e.p = { x: r3(q.x), y: r3(q.y) };
+          }
+          knBuildList(); knChanged(false);
           return;
         }
         if (ev.target.matches('input[data-k]')) { knSyncList(true); showFieldError(ferr, ''); }
@@ -8451,7 +8830,16 @@
       });
       document.getElementById('kf_eq_pt').addEventListener('change', e => { kn.eqPt = e.target.value; kfEqLast = 0; if (isKn()) draw(); });
 
-      document.querySelectorAll('[data-kn-preset]').forEach(b => b.addEventListener('click', () => applyKnPreset(b.dataset.knPreset)));
+      document.getElementById('kn_preset_select').addEventListener('change', e => applyKnPreset(e.target.value));
+      document.querySelectorAll('.kn-analysis-nav').forEach(nav => nav.addEventListener('click', e => {
+        const b = e.target.closest('[data-kn-analysis]');
+        if (b) setMode(b.dataset.knAnalysis);
+      }));
+      document.querySelectorAll('.kn-analysis-point').forEach(sel => sel.addEventListener('change', e => {
+        kn.fbd.pt = e.target.value;
+        kfMomLast = 0;
+        requestDraw();
+      }));
       bindKfFbd();
       makeKnChart('kw', 'kw_chart', 'kw_tip', 'kw_legend', 'J');
       makeKnChart('ki1', 'ki_chart1', 'ki_tip1', 'ki_legend1', 'kg·m/s');
@@ -8481,6 +8869,8 @@
       if (m && m !== 'rigid') setMode(m);
       window.addEventListener('hashchange', () => { const h = fromHash(); if (h) setMode(h); });
     }
+
+
 
     /* ==========================================================================
        8. INITIALIZATION ENTRYPOINT
@@ -8514,3 +8904,5 @@
   </script>
 </body>
 </html>
+
+
